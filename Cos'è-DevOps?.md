@@ -8,7 +8,7 @@ Ogni azienda interpreta delle regole che più si addice al contesto del devops.
 
 ### _"Perfection is not attainable, but if we chase perfection we can catch excellence" -Vince Lombardi_
 
-Ridurre gli sprechi usando devops, per efficienza del time to market.
+### Ridurre gli sprechi usando devops, per efficienza del time to market.
 LEAN THINKING basato su 5 principi:
 1. Define a value - Definire chiaramente che cosa un cliente vuole
 2. Map the value stream - Mappare i vari processi, capire cosa si può aggiungere o togliere
