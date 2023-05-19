@@ -29,6 +29,8 @@ La metodologia precedente era poco flessibile con alto rischio di fallimento per
 
 ![image](https://github.com/CodeKaito/DevOps/assets/57111980/957436de-f651-42c3-a9e5-b6fd94028472)
 
+## Jira: Scrum e Kanban
+ 
 Ci sono diversi tool come Scrum e Kanban:
 Kanban è un framework di gestione dei progetti che si basa su attività visive per gestire i flussi di lavoro, mentre Scrum è un framework di gestione dei progetti che aiuta i team a strutturare e gestire il proprio lavoro attraverso un insieme di valori, principi e pratiche.
 
