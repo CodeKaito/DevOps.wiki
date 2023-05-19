@@ -1,0 +1,2 @@
+Devops è una metodologia che unisce il mondo dello sviluppo e dei sistemisti.
+Un ingegnere DevOps introduce processi, strumenti e metodologie che soddisfano le esigenze delle varie fasi del ciclo di sviluppo del software, dal coding al deployment, dalla manutenzione agli aggiornamenti. I team di sviluppo e quelli operativi hanno spesso competenze e obiettivi diversi.
