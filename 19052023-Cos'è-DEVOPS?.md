@@ -41,3 +41,5 @@ Kanban è un framework di gestione dei progetti che si basa su attività visive 
 _"Insanity: doing the same thing over and over again and expecting different results" -Albert Einstein_
 
 Devops ha rivoluzionato il modo in cui le aziende si avvicinano all'ingegneria del software. Sottolinea una cultura in cui le persone, provenienti da una vasta gamma di discipline, lavorano insieme per progettare, sviluppare, implementare e gestire un sistema.
+
+![image](https://github.com/CodeKaito/DevOps/assets/57111980/dfd47814-5f13-42ea-916a-750bb6dd71b0)
