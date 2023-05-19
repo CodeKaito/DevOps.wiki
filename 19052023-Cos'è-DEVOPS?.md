@@ -44,3 +44,9 @@ Devops ha rivoluzionato il modo in cui le aziende si avvicinano all'ingegneria d
 
 ![image](https://github.com/CodeKaito/DevOps/assets/57111980/af6df114-1d5d-4879-8a2f-275af3b62602)
 
+### Lead time and Cycle time
+Lead time è il metri time di quando il progetto è stato approvato e messo in produzione e Cycle time, è il metric time del tempo tra l'inizio del lavoro e il deploy.
+![image](https://github.com/CodeKaito/DevOps/assets/57111980/69c9d216-3fb2-41a6-a0e1-31e66fb504eb)
+
+### Continuous delivery / Integration (CI/CD)
+![image](https://github.com/CodeKaito/DevOps/assets/57111980/c5570d38-7a14-4ff8-ae51-5da205b64da0)
