@@ -1,8 +1,8 @@
-Devops è una metodologia che unisce il mondo dello sviluppo e dei sistemisti.
+## Devops è una metodologia che unisce il mondo dello sviluppo e dei sistemisti.
 Un ingegnere DevOps introduce processi, strumenti e metodologie che soddisfano le esigenze delle varie fasi del ciclo di sviluppo del software, dal coding al deployment, dalla manutenzione agli aggiornamenti. I team di sviluppo e quelli operativi hanno spesso competenze e obiettivi diversi.
 
-Il ruolo del DevOps è di unire il team di sviluppo e quello operativo per creare un flusso di lavoro collaborativo e continuo che permetta di migliorare la qualità del prodotto, ridurre i tempi di rilascio e aumentare l'affidabilità del software. Il DevOps è responsabile di automatizzare i processi di  **sviluppo**, **testing**, **integrazione **e **deployment**, di **monitorare le prestazioni del sistema**, di **gestire l'infrastruttura** e di **garantire la sicurezza del software**. 
-## In sintesi, il DevOps è l'elemento chiave per creare e mantenere un ambiente di sviluppo e deployment continuo, flessibile e scalabile.
+Il ruolo del DevOps è di unire il team di sviluppo e quello operativo per creare un flusso di lavoro collaborativo e continuo che permetta di migliorare la qualità del prodotto, ridurre i tempi di rilascio e aumentare l'affidabilità del software. Il DevOps è responsabile di automatizzare i processi di  **sviluppo**, **testing**, **integrazione** e **deployment**, di **monitorare le prestazioni del sistema**, di **gestire l'infrastruttura** e di **garantire la sicurezza del software**. 
+### In sintesi, il DevOps è l'elemento chiave per creare e mantenere un ambiente di sviluppo e deployment continuo, flessibile e scalabile.
 
 Ogni azienda interpreta delle regole che più si addice al contesto del devops.
 
