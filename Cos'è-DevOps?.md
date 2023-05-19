@@ -16,3 +16,9 @@ LEAN THINKING basato su 5 principi:
 4. Establish Pull - Creare un ambiente di lavoro che non abbia troppi "work in progress" ed essere bilanciato
 5. PURSUE PERFECTION & CONTINUOUS IMPROVEMENT!
 
+### LEAN MANIFACTURING OF TOYOTA
+1. Seiri, cioè scegliere e separare, quindi togliere il superfluo.
+2. Seiton, cioè sistemare e organizzare il necessario per lavorare
+3. Seison, cioè controllare l’ordine e la pulizia
+4. Seiketsu, cioè standardizzare e migliorare le fasi già affrontate
+5. Shitsuke, cioè mantenere nel tempo il rigore necessario per la riuscita del meccanismo
