@@ -50,3 +50,19 @@ Lead time è il metri time di quando il progetto è stato approvato e messo in p
 
 ### Continuous delivery / Integration (CI/CD)
 ![image](https://github.com/CodeKaito/DevOps/assets/57111980/c5570d38-7a14-4ff8-ae51-5da205b64da0)
+
+### C.A.L.M.S Framework
+
+Il C.A.L.M.S Framework è un modello di riferimento per la gestione del cloud computing basato su cinque elementi fondamentali: cultura (C), automazione (A), misurazione (L), design (M), sicurezza (S). 
+
+La cultura si riferisce all'importanza di una cultura aziendale che favorisca l'innovazione, la collaborazione e la trasparenza. 
+
+L'automazione si riferisce alla necessità di automatizzare i processi cloud, per garantire efficienza, ridurre gli errori umani e tagliare i costi operativi. 
+
+La misurazione si riferisce alla necessità di monitorare costantemente le prestazioni del cloud, per assicurare un livello elevato di qualità e un'esperienza senza interruzioni per gli utenti. 
+
+Il design si riferisce all'importanza di un design approfondito che tenga conto di tutte le esigenze dell'organizzazione e dei suoi utenti, in modo da garantire un'esperienza ottimale. 
+
+La sicurezza si riferisce alla necessità di mettere in atto misure di sicurezza robuste per proteggere i dati dei clienti e prevenire eventuali attacchi informatici. 
+
+Il C.A.L.M.S Framework aiuta le aziende a sviluppare e implementare una strategia di gestione del cloud che sia efficace e sia in grado di soddisfare le esigenze dell'organizzazione e dei suoi utenti.
