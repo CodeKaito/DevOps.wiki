@@ -22,3 +22,12 @@ LEAN THINKING basato su 5 principi:
 3. Seison, cioè controllare l’ordine e la pulizia
 4. Seiketsu, cioè standardizzare e migliorare le fasi già affrontate
 5. Shitsuke, cioè mantenere nel tempo il rigore necessario per la riuscita del meccanismo
+
+## Agile Metodology
+Agile nasce per lo sviluppo software nel 2001 come metodologia.
+La metodologia precedente era poco flessibile con alto rischio di fallimento per eventi inaspettati nella fase di implementazione.
+
+![image](https://github.com/CodeKaito/DevOps/assets/57111980/957436de-f651-42c3-a9e5-b6fd94028472)
+
+
+
