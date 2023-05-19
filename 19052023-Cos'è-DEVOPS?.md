@@ -42,4 +42,5 @@ _"Insanity: doing the same thing over and over again and expecting different res
 
 Devops ha rivoluzionato il modo in cui le aziende si avvicinano all'ingegneria del software. Sottolinea una cultura in cui le persone, provenienti da una vasta gamma di discipline, lavorano insieme per progettare, sviluppare, implementare e gestire un sistema.
 
-![image](https://github.com/CodeKaito/DevOps/assets/57111980/dfd47814-5f13-42ea-916a-750bb6dd71b0)
+![image](https://github.com/CodeKaito/DevOps/assets/57111980/af6df114-1d5d-4879-8a2f-275af3b62602)
+
