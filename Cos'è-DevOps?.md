@@ -16,5 +16,3 @@ LEAN THINKING basato su 5 principi:
 4. Establish Pull - Creare un ambiente di lavoro che non abbia troppi "work in progress" ed essere bilanciato
 5. PURSUE PERFECTION & CONTINUOUS IMPROVEMENT!
 
-
-L
