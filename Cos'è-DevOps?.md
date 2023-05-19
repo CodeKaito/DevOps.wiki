@@ -29,5 +29,7 @@ La metodologia precedente era poco flessibile con alto rischio di fallimento per
 
 ![image](https://github.com/CodeKaito/DevOps/assets/57111980/957436de-f651-42c3-a9e5-b6fd94028472)
 
+Ci sono diversi tool come Scrum e Kanban:
 
+![image](https://github.com/CodeKaito/DevOps/assets/57111980/b1a3497c-4917-4480-a601-e30e925de4a9)
 
