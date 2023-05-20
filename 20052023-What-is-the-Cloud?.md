@@ -73,7 +73,7 @@ Il cloud rende anche più facile ed economica la gestione dei big data, fornendo
 
 2. Which statement describing the cloud service model Software as a Service (SaaS) is true?
 In each statement, 'the organization' refers to the customer using an application made available by a cloud service provider. 
-> Access to the application by individual users in the organization is supported only through a browser-based interface.
+> The organization can control end-user access to the application.
 
 3. A _______________ is a fundamental cloud computing resource that uses special hardware and software to simulate a physical computer.
 >  virtual machine
@@ -82,6 +82,8 @@ In each statement, 'the organization' refers to the customer using an applicatio
 >  Utility pricing
 
 5. Which of the following is a benefit of using cloud computing services?  (Choose 3 answers)
->  Eliminates the need to worry about data security and protection
+>  High availability
+
 >  Scalability
+
 >  Reduced IT maintenance costs
