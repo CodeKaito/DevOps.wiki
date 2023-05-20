@@ -48,4 +48,15 @@ Platform as a service è il modello che fornisce un ambiente on-demand per svilu
 Il software come servizio è un modello per la fornitura di applicazioni software su richiesta tramite Internet, in genere su base di abbonamento. Con il SaaS, i fornitori di cloud ospitano e gestiscono l'applicazione software e l'infrastruttura sottostante e si occupano della manutenzione, come gli aggiornamenti del software e le patch di sicurezza. Gli utenti si collegano all'applicazione tramite Internet, di solito con un browser web sul proprio telefono, tablet o PC. 
 
 ## Benefits of Cloud Services
+I servizi cloud sono flessibili perché sono disponibili su richiesta, si paga solo per quello che si usa, i servizi sono scalabili.
 
+### Servizi on-demand
+I servizi on-demand significano che, se si desidera una risorsa, è possibile ottenerla quasi immediatamente e allocarla dove serve.
+
+Essendo on-demand e a prezzo di utilità, il cloud computing consente di aumentare o diminuire le risorse in base alla domanda di applicazioni e servizi. Ciò può significare modificare la potenza e le prestazioni delle risorse, ad esempio aumentando la memoria, oppure aumentare o ridurre il numero di risorse utilizzate, come i server e le applicazioni utente.  
+
+La possibilità di scalare le risorse è importante nei momenti in cui l'infrastruttura IT è soggetta a un traffico più intenso rispetto ad altri momenti.
+L'infrastruttura aggiuntiva comporterà costi aggiuntivi e potrebbe essere utilizzata solo per un paio di mesi all'anno, o non essere utilizzata affatto. Il cloud può essere utilizzato per ridurre il traffico, aumentando le risorse quando sono necessarie e riducendole quando non lo sono. 
+
+### Disponibilità e opportunità 
+Molti dei servizi cloud principali sono replicati in più data center, ciò significa che i servizi e i dati sono sempre disponibili e supportano il disaster recovery. Si basa su processi di back-up efficienti da parte del fornitore e i servizi possono essere spostati da un data center all'altro molto rapidamente, se necessario. 
