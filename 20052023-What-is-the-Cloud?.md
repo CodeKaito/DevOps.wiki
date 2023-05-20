@@ -22,7 +22,7 @@ Il cloud computing rappresenta un grande cambiamento rispetto al modo tradiziona
 * Farsi aiutare da qualcun altro per l'allestimento dell'hardware, l'aggiornamento del software e la gestione delle risorse informatiche consente al team IT interno di concentrarsi su altre cose importanti per l'organizzazione; e
 * Ultimo ma non meno importante, i fornitori di cloud hanno politiche, tecnologie e controlli che offrono un livello molto elevato di sicurezza per proteggere dati, applicazioni e l'infrastruttura complessiva da minacce.
 
-## L'acronimo di "**CLOUD**":
+## L'acronimo di "**CLOUD**"
 
 * La "C" sta per infrastruttura comune, che riflette l'hardware, le reti e lo storage condivisi da molti clienti;  
 
