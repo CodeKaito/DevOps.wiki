@@ -11,3 +11,13 @@ Per le aziende, il passaggio al cloud computing elimina i costi IT e le spese ge
 
 ### Gli svantaggi del cloud
 Naturalmente, ci sono alcuni svantaggi nell'operare nel cloud. Senza una connessione Internet, puoi perdere l'accesso ai tuoi dati e alle tue applicazioni a tempo indeterminato. Lo stesso vale in caso di problemi tecnici o interruzioni sul lato server. Inoltre, poiché le tue informazioni sono archiviate online, c'è sempre il rischio di un attacco informatico. I servizi cloud avranno misure di sicurezza in atto, quindi generalmente non è un problema, ma è sempre una buona idea essere cauti su ciò che memorizzi nel cloud.
+
+# Why the Cloud?
+Il cloud computing rappresenta un grande cambiamento rispetto al modo tradizionale in cui le organizzazioni pensano alla fornitura di servizi IT. Funziona perché:
+
+* Le organizzazioni non devono investire nell'acquisto di hardware e software o nell'allestimento di centri dati interni;
+* È quello che viene chiamato un servizio "on-demand", quindi le risorse informatiche possono essere acquisite con pochi clic del mouse ed è più facile pianificare la capacità;
+* I centri dati sono generalmente vasti e regolarmente aggiornati per eseguire l'hardware più recente, quindi i servizi spesso saranno più veloci rispetto a quelli interni;
+* Il backup dei dati, il ripristino in caso di disastro e la pianificazione della continuità aziendale sono più facili e meno costosi;
+* Farsi aiutare da qualcun altro per l'allestimento dell'hardware, l'aggiornamento del software e la gestione delle risorse informatiche consente al team IT interno di concentrarsi su altre cose importanti per l'organizzazione; e
+* Ultimo ma non meno importante, i fornitori di cloud hanno politiche, tecnologie e controlli che offrono un livello molto elevato di sicurezza per proteggere dati, applicazioni e l'infrastruttura complessiva da minacce.
