@@ -21,3 +21,17 @@ Il cloud computing rappresenta un grande cambiamento rispetto al modo tradiziona
 * Il backup dei dati, il ripristino in caso di disastro e la pianificazione della continuità aziendale sono più facili e meno costosi;
 * Farsi aiutare da qualcun altro per l'allestimento dell'hardware, l'aggiornamento del software e la gestione delle risorse informatiche consente al team IT interno di concentrarsi su altre cose importanti per l'organizzazione; e
 * Ultimo ma non meno importante, i fornitori di cloud hanno politiche, tecnologie e controlli che offrono un livello molto elevato di sicurezza per proteggere dati, applicazioni e l'infrastruttura complessiva da minacce.
+
+## L'acronimo di "**CLOUD**":
+
+* La "C" sta per infrastruttura comune, che riflette l'hardware, le reti e lo storage condivisi da molti clienti;  
+
+* L" significa "location independent". Non importa dove si trovi l'infrastruttura cloud, perché offrirà gli stessi servizi alle organizzazioni di tutto il mondo: ha una scala globale. Ma anche la "sovranità dei dati" non è un problema: per motivi di sicurezza, l'infrastruttura e i dati devono trovarsi nello stesso Paese dell'organizzazione; 
+
+* O" sta per online. Se l'hardware esegue il software nei centri dati di qualcun altro, è necessario essere in grado di connettersi ad esso. Questa connessione è generalmente privata e sicura, ma necessita di una connessione online per andare dall'organizzazione utente al cloud; 
+
+* U" si riferisce alla tariffazione di utilità o pay-as-you-go. I server possono essere affittati all'ora, al minuto o persino al secondo, mentre lo storage e la rete possono essere affittati al gigabyte. Alcuni servizi possono anche essere "pay per user". Il punto è che se il servizio non viene utilizzato, non deve essere pagato; 
+
+* D" per on-demand - i servizi cloud forniscono "ciò che serve quando serve". I servizi sono altamente scalabili per le organizzazioni che hanno bisogno di un server o di 1.000 server. 
+
+
