@@ -47,3 +47,5 @@ Platform as a service è il modello che fornisce un ambiente on-demand per svilu
 ### Software as a Service **SAAS**
 Il software come servizio è un modello per la fornitura di applicazioni software su richiesta tramite Internet, in genere su base di abbonamento. Con il SaaS, i fornitori di cloud ospitano e gestiscono l'applicazione software e l'infrastruttura sottostante e si occupano della manutenzione, come gli aggiornamenti del software e le patch di sicurezza. Gli utenti si collegano all'applicazione tramite Internet, di solito con un browser web sul proprio telefono, tablet o PC. 
 
+## Benefits of Cloud Services
+
