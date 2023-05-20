@@ -66,3 +66,4 @@ Il design si riferisce all'importanza di un design approfondito che tenga conto 
 La sicurezza si riferisce alla necessità di mettere in atto misure di sicurezza robuste per proteggere i dati dei clienti e prevenire eventuali attacchi informatici. 
 
 Il C.A.L.M.S Framework aiuta le aziende a sviluppare e implementare una strategia di gestione del cloud che sia efficace e sia in grado di soddisfare le esigenze dell'organizzazione e dei suoi utenti.
+
