@@ -1,1 +1,13 @@
+# Che cos'è il cloud?
 Prima che il cloud esistesse, salvavamo foto e video in locale. Ora i dati possono essere immagazzinati nei **cloud servers** che si trovano nei **data centers** chiamati **SERVER FARMS**.
+
+## Come funziona il cloud computing?
+Il cloud computing si basa su una tecnologia chiamata virtualizzazione, in cui i computer virtuali esclusivamente digitali operano in modo indipendente all'interno di un computer fisico. Il termine tecnico è "macchina virtuale".  
+
+La bellezza delle macchine virtuali è che sono molto leggere, quindi un unico computer fisico può ospitare molte macchine virtuali. Un server diventa molti server e un centro di dati diventa molti centri di dati. Hai capito, è economico. Se un server individuale va giù, questo in genere non influisce sulle prestazioni del server cloud, rendendo il sistema molto affidabile. Gli utenti possono connettersi al cloud da qualsiasi dispositivo tramite Internet e possono accedere ai file e ai servizi tramite un'app o tramite il loro browser.
+
+### Il vantaggio del cloud
+Per le aziende, il passaggio al cloud computing elimina i costi IT e le spese generali. Non è più necessario aggiornare e mantenere il proprio server. Il cloud può semplificare l'operatività a livello internazionale e dipendenti, appaltatori e clienti possono accedere agli stessi file e applicazioni da qualsiasi luogo.
+
+### Gli svantaggi del cloud
+Naturalmente, ci sono alcuni svantaggi nell'operare nel cloud. Senza una connessione Internet, puoi perdere l'accesso ai tuoi dati e alle tue applicazioni a tempo indeterminato. Lo stesso vale in caso di problemi tecnici o interruzioni sul lato server. Inoltre, poiché le tue informazioni sono archiviate online, c'è sempre il rischio di un attacco informatico. I servizi cloud avranno misure di sicurezza in atto, quindi generalmente non è un problema, ma è sempre una buona idea essere cauti su ciò che memorizzi nel cloud.
