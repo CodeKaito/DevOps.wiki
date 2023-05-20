@@ -39,7 +39,7 @@ I servizi cloud sono come la fornitura di risorse nel cloud - cose che un fornit
 Nell'infrastruttura come servizio, una risorsa può riferirsi a un singolo server. Nella piattaforma come servizio, una risorsa potrebbe riferirsi a diversi componenti che lavorano insieme per fornire un singolo servizio, mentre nel software come servizio una risorsa potrebbe essere l'intera applicazione o un singolo componente di tale applicazione.
 
 ### Infrastructure as a Service **IAAS**
-un'organizzazione può ricreare la propria infrastruttura IT definendo reti nel cloud, disponendo di server applicativi che funzionano all'interno di tali reti e installando e configurando software applicativo su tali server, a condizione che le licenze software lo consentano!.
+Un'organizzazione può ricreare la propria infrastruttura IT definendo reti nel cloud, disponendo di server applicativi che funzionano all'interno di tali reti e installando e configurando software applicativo su tali server, a condizione che le licenze software lo consentano!.
 
 ### Platform as a Service **PAAS**
 Platform as a service è il modello che fornisce un ambiente on-demand per sviluppare, testare, distribuire e gestire applicazioni software utilizzando blocchi di costruzione gestiti dal provider. Tuttavia, se da un lato questo approccio significa avere un controllo leggermente inferiore sulla configurazione dei servizi, dall'altro significa che l'organizzazione ha una minore responsabilità per l'infrastruttura che li fa funzionare, liberandosi così di concentrarsi sull'aggiunta di nuove funzionalità e servizi piuttosto che sulla manutenzione dell'infrastruttura tecnica.  
