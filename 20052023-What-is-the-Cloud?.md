@@ -35,6 +35,9 @@ Il cloud computing rappresenta un grande cambiamento rispetto al modo tradiziona
 * D" per on-demand - i servizi cloud forniscono "ciò che serve quando serve". I servizi sono altamente scalabili per le organizzazioni che hanno bisogno di un server o di 1.000 server. 
 
 ## The cloud as a service
+I servizi cloud sono come la fornitura di risorse nel cloud - cose che un fornitore può fornire a un costo. 
+Nell'infrastruttura come servizio, una risorsa può riferirsi a un singolo server. Nella piattaforma come servizio, una risorsa potrebbe riferirsi a diversi componenti che lavorano insieme per fornire un singolo servizio, mentre nel software come servizio una risorsa potrebbe essere l'intera applicazione o un singolo componente di tale applicazione.
+
 ### Infrastructure as a Service **IAAS**
 un'organizzazione può ricreare la propria infrastruttura IT definendo reti nel cloud, disponendo di server applicativi che funzionano all'interno di tali reti e installando e configurando software applicativo su tali server, a condizione che le licenze software lo consentano!.
 
@@ -43,5 +46,4 @@ Platform as a service è il modello che fornisce un ambiente on-demand per svilu
 
 ### Software as a Service **SAAS**
 Il software come servizio è un modello per la fornitura di applicazioni software su richiesta tramite Internet, in genere su base di abbonamento. Con il SaaS, i fornitori di cloud ospitano e gestiscono l'applicazione software e l'infrastruttura sottostante e si occupano della manutenzione, come gli aggiornamenti del software e le patch di sicurezza. Gli utenti si collegano all'applicazione tramite Internet, di solito con un browser web sul proprio telefono, tablet o PC. 
-
 
