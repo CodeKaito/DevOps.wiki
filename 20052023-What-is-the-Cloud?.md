@@ -50,7 +50,7 @@ Il software come servizio è un modello per la fornitura di applicazioni softwar
 ## Benefits of Cloud Services
 I servizi cloud sono flessibili perché sono disponibili su richiesta, si paga solo per quello che si usa, i servizi sono scalabili.
 
-### Servizi on-demand
+### Cloud services flessibili
 I servizi on-demand significano che, se si desidera una risorsa, è possibile ottenerla quasi immediatamente e allocarla dove serve.
 
 Essendo on-demand e a prezzo di utilità, il cloud computing consente di aumentare o diminuire le risorse in base alla domanda di applicazioni e servizi. Ciò può significare modificare la potenza e le prestazioni delle risorse, ad esempio aumentando la memoria, oppure aumentare o ridurre il numero di risorse utilizzate, come i server e le applicazioni utente.  
@@ -60,3 +60,28 @@ L'infrastruttura aggiuntiva comporterà costi aggiuntivi e potrebbe essere utili
 
 ### Disponibilità e opportunità 
 Molti dei servizi cloud principali sono replicati in più data center, ciò significa che i servizi e i dati sono sempre disponibili e supportano il disaster recovery. Si basa su processi di back-up efficienti da parte del fornitore e i servizi possono essere spostati da un data center all'altro molto rapidamente, se necessario. 
+
+### Security
+Il fornitore opererà secondo uno standard di sicurezza eccezionalmente elevato per l'infrastruttura sottostante del cloud, mentre spetta all'organizzazione utente progettare la sicurezza di cui ha bisogno nel cloud, utilizzando gli strumenti, i servizi e le applicazioni disponibili.  
+
+### Big data
+Il cloud rende anche più facile ed economica la gestione dei big data, fornendo le risorse per gestire insiemi di dati enormi e complicati. Inoltre, è efficiente e scalabile: un'organizzazione utilizza le risorse necessarie per analizzare i dati solo quando ne ha bisogno.
+
+## Exam:
+Which cloud computing model gives organizations the most control over which operating system and applications they install on their cloud infrastructure? 
+* IAAS
+
+Which statement describing the cloud service model Software as a Service (SaaS) is true?
+In each statement, 'the organization' refers to the customer using an application made available by a cloud service provider. 
+* Access to the application by individual users in the organization is supported only through a browser-based interface.
+
+A _______________ is a fundamental cloud computing resource that uses special hardware and software to simulate a physical computer.
+* virtual machine
+
+Which of the following pricing models allows cloud service consumers to pay only for what they use?
+* Utility pricing
+
+Which of the following is a benefit of using cloud computing services?  (Choose 3 answers)
+1. Eliminates the need to worry about data security and protection
+2. Scalability
+3. Reduced IT maintenance costs
