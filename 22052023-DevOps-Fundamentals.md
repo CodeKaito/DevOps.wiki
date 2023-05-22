@@ -37,5 +37,28 @@ C'è molta automazione da fare dal lato delle operazioni. La necessità di poter
 L'automazione dell'infrastruttura è diventata essenziale, soprattutto su larga scala.
 Il monitoraggio della raccolta di tutte le statistiche che aiutano lo sviluppo, la sicurezza, le operazioni e il controllo qualità e avendole tutte in un'unica dashboard centrale, i decisori possono prendere decisioni più informate.
 
+## Why metrics are important in DevOps?
+Le metriche nel contesto di DevOps servono a valutare l'efficienza e la qualità del software prodotto.
 
+### MTTR - Time to Recovery
+La prima metrica è la frequenza delle distribuzioni, che valuta l'integrità della pipeline di sviluppo, distribuzione e operazioni. Si cerca di aumentare la frequenza delle distribuzioni fino a raggiungere una stabilità costante nel software in sviluppo. Successivamente, il tempo medio di ripristino (MTTR), che rappresenta il tempo medio necessario per risolvere un problema nell'ambiente di produzione.
 
+### MTTD - Time to Discovery
+Si parla anche del tempo medio di scoperta (MTTD), che indica quanto tempo ci vuole per scoprire i problemi. La disponibilità del sistema è un'altra metrica importante, in quanto fornisce informazioni sull'uptime dei componenti del software e aiuta a identificare le aree che richiedono attenzione.
+
+La prestazione del servizio è una metrica che permette di valutare se i sistemi funzionano entro le soglie desiderate. I reclami dei clienti sono importanti da monitorare per identificare i problemi e implementare misure preventive.
+
+Infine, il tempo di consegna rappresenta il tempo necessario per portare una richiesta di funzionalità al rilascio effettivo. Consegnare le funzionalità ai clienti il più rapidamente possibile senza compromettere la qualità è un obiettivo importante.
+
+Tutte queste metriche dovrebbero essere esaminate nel contesto del sistema nel suo insieme e utilizzate per migliorare la pipeline software, senza essere usate come obiettivi arbitrari per criticare gli ingegneri.
+
+## How DevOps can improve Lead Time
+Il problema che DevOps risolve è mitigare le instabilità potenziali causate dai continui cambiamenti.
+
+Gli sviluppatori creano cambiamenti. Nuove funzionalità, correzioni di bug, refactoring del codice, tutto ciò introduce potenziali instabilità, cosa che il team di operazioni vuole prevenire. Quindi come si bilancia il tutto? Creando un ambiente automatizzato che permetta di individuare potenziali problemi il più velocemente possibile. Gli errori accadranno. Tuttavia, se li si individua presto, si possono prevenire problemi nella produzione. Individuare gli errori in produzione è costoso. Individuare gli errori pochi minuti dopo che uno sviluppatore ha committato il proprio codice o addirittura prima che lo committi, non lo è.
+
+Nel contesto dello sviluppo e del rilascio di software, il tempo di sviluppo è il tempo totale che ci vuole affinché un'idea vada da una richiesta al suo rilascio.
+
+Quindi definiamo il nostro scenario e parliamo di come DevOps possa migliorare il tempo di sviluppo. Analizzeremo una società immaginaria chiamata Acme Products Unlimited, o APU, e come siano passati dai rilasci mensili del codice a rilasciare decine di volte al giorno. APU è il principale produttore di prodotti per il controllo dei parassiti. Hanno avuto alcuni problemi di qualità alcuni anni fa, ma questi sono stati risolti. Hanno creato un mercato online, che si è rivelato un grande successo. Il traffico continua ad aumentare e hanno problemi a mantenere il sito in funzione. Hanno una serie di funzionalità in attesa di essere sviluppate e rilasciate agli utenti, inclusa una chat per gli utenti in cui discutere ciò che funziona per loro. Vogliono anche rilasciare i loro ultimi dispositivi per la rilevazione e cattura degli uccelli fastidiosi.
+
+Tuttavia, sono preoccupati di apportare qualsiasi modifica perché storicamente i rilasci hanno causato il blocco del sito per diverse ore. Il loro processo attuale prevede lo sviluppo per un paio di settimane e, dopo aver risolto tutti i conflitti di merging, consegnano il codice al team di controllo qualità (QA) per i test. Il team di QA restituisce un elenco di difetti dopo alcuni giorni di test,
