@@ -59,6 +59,20 @@ Gli sviluppatori creano cambiamenti. Nuove funzionalità, correzioni di bug, ref
 
 Nel contesto dello sviluppo e del rilascio di software, il tempo di sviluppo è il tempo totale che ci vuole affinché un'idea vada da una richiesta al suo rilascio.
 
-Quindi definiamo il nostro scenario e parliamo di come DevOps possa migliorare il tempo di sviluppo. Analizzeremo una società immaginaria chiamata Acme Products Unlimited, o APU, e come siano passati dai rilasci mensili del codice a rilasciare decine di volte al giorno. APU è il principale produttore di prodotti per il controllo dei parassiti. Hanno avuto alcuni problemi di qualità alcuni anni fa, ma questi sono stati risolti. Hanno creato un mercato online, che si è rivelato un grande successo. Il traffico continua ad aumentare e hanno problemi a mantenere il sito in funzione. Hanno una serie di funzionalità in attesa di essere sviluppate e rilasciate agli utenti, inclusa una chat per gli utenti in cui discutere ciò che funziona per loro. Vogliono anche rilasciare i loro ultimi dispositivi per la rilevazione e cattura degli uccelli fastidiosi.
+### Primo passo dell'implementazione della metologia DevOps
+Stabilire una linea di base per il tempo di consegna, il tempo di attività, la frequenza con cui venivano eseguite le distribuzioni, MTTD e MTTR.
 
-Tuttavia, sono preoccupati di apportare qualsiasi modifica perché storicamente i rilasci hanno causato il blocco del sito per diverse ore. Il loro processo attuale prevede lo sviluppo per un paio di settimane e, dopo aver risolto tutti i conflitti di merging, consegnano il codice al team di controllo qualità (QA) per i test. Il team di QA restituisce un elenco di difetti dopo alcuni giorni di test,
+### Secondo passo - Formazione di team
+Formare team interfunzionali autonomi, team composti da sviluppatori, QA, sicurezza e ingegneri operativi. Non ci sarebbe più un modello di passaggio di consegne. Ciascuno dei team ha lavorato sul proprio prodotto dall'inizio alla fine. Se lo hai creato, lo hai eseguito in produzione. Ha chiesto ai suoi ingegneri di implementare un'integrazione continua completamente automatizzata e una pipeline di distribuzione continua.
+
+### Terzo passo - Il testing
+L'integrazione continua è stata implementata con Jenkins. Gli sviluppatori avrebbero archiviato il loro codice in un repository Git e Jenkins avrebbe acquisito tali modifiche. Costruirebbe il progetto e creerebbe un artefatto, quindi eseguirebbe tutti i test per assicurarsi che la compilazione abbia avuto successo e lo contrassegni come riuscito solo se tutto è passato. I membri del QA e della sicurezza hanno lavorato con l'intero team per ideare una serie completa di test, inclusi test di carico e audit di sicurezza.
+
+### Quarto passo - La distribuzione
+E' necessario utilizzare una funzionalità di commutazione per garantire che le funzionalità che non erano pronte per il rilascio non avrebbero avuto un impatto sul codice in esecuzione e sulla produzione, ma potessero comunque essere distribuite, consentendo così al ramo principale del repository di fungere da fonte canonica. E le distribuzioni avvenivano più volte al giorno, di solito senza alcun impatto sulla stabilità.
+
+### Quinto passo - Il monitoraggio del server
+Quando il carico del server sui server Web diventa troppo elevato, il ridimensionamento automatico aggiunge un nuovo server. Il nuovo server è un'immagine immutabile e precotta realizzata con Spinnaker. E quando il carico del server si esaurisce, il server appena creato viene terminato.
+
+### Obiettivo finale del progetto
+E' necessario implementare un processo di consegna continua completamente automatizzato. Ciò significa che non appena gli sviluppatori controllano il loro codice, il processo prende il sopravvento e garantisce che il codice soddisfi tutti i requisiti per essere di qualità di produzione. Quindi consente a una persona di implementare in qualsiasi ambiente con la semplice pressione di un pulsante. Per migliorare il lead time, è necessario rivedere l'intera pipeline di sviluppo, implementazione e operazioni. Devi esaminarlo attentamente e identificare dove si trovano i vincoli, quindi puoi iniziare a pianificare i modi per rimuovere o ridurre tali vincoli. Questo processo dovrebbe essere continuo finché non avrai raggiunto i tuoi obiettivi.
