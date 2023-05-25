@@ -12,4 +12,5 @@ A differenza di Vinit è più semplice da scrivere.
 the load is a measure of CPU utilization at any given moment. comandi( top / htop / atop)
 Se il load average supera il numero dei core diventa un problema. (Una delle cause potrebbe essere il disco)
 
-netstat .antp |grep LISTEN
+### Container dentro VM 
+Perchè le VM possono girare su ogni tipo di HW
