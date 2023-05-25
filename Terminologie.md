@@ -14,3 +14,6 @@ Se il load average supera il numero dei core diventa un problema. (Una delle cau
 
 ### Container dentro VM 
 Perchè le VM possono girare su ogni tipo di HW
+
+### Paravirtualizzazione vs Virtualizzazione
+La paravirtualizzazione agisce direttamente sui comandi di cpu, la virtualizzazione no
