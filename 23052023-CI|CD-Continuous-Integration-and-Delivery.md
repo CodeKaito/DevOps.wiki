@@ -95,6 +95,20 @@ Due modelli di gestione dei server: mutabili e immutabili.
 ### Mutable version
 Nel modello mutabile, i server vengono configurati utilizzando strumenti di gestione della configurazione, consentendo di gestire facilmente le modifiche e garantendo una configurazione coerente. Tuttavia, ci sono alcune sfide, come risolvere eventuali problemi in caso di fallimento di un aggiornamento o una distribuzione.
 
+Mentre un server immutabile offre vantaggi significativi, ci sono anche casi in cui un server mutabile può essere preferibile:
+
+1. Flessibilità: Un server mutabile consente modifiche e aggiornamenti direttamente nel sistema operativo o nelle applicazioni in esecuzione. Questo può essere vantaggioso quando è necessario apportare modifiche rapide o applicare patch senza dover creare un nuovo server.
+
+2. Adattabilità: Un server mutabile può essere facilmente personalizzato per soddisfare esigenze specifiche. È possibile configurare l'ambiente esattamente come richiesto, aggiungendo o rimuovendo componenti a seconda delle esigenze specifiche dell'applicazione o dell'ambiente di sviluppo.
+
+3. Costi di implementazione: Un server mutabile può richiedere meno sforzo iniziale per essere configurato e messo in funzione rispetto a un server immutabile. La creazione di un'infrastruttura completamente immutabile può richiedere un investimento più significativo in termini di tempo e risorse.
+
+4. Aggiornamenti incrementali: Con un server mutabile, è possibile applicare aggiornamenti e patch incrementali senza dover ricreare completamente il server. Questo può essere utile quando si desidera mantenere il server attivo e operativo senza dover effettuare una sostituzione completa.
+
+5. Migrazione graduale: In alcuni scenari, una transizione completa a un ambiente immutabile potrebbe non essere praticabile o vantaggiosa. Un server mutabile offre la possibilità di una migrazione graduale, consentendo di apportare modifiche e miglioramenti step by step senza interrompere completamente l'ambiente esistente.
+
+È importante considerare il contesto specifico e le esigenze dell'ambiente quando si valuta se utilizzare un server mutabile o immutabile. Entrambi gli approcci hanno vantaggi e limitazioni, e la scelta dipenderà dalle esigenze di scalabilità, sicurezza, flessibilità e facilità di gestione dell'infrastruttura.
+
 ### Immutable version
 Il modello immutabile rappresenta l'evoluzione della gestione della configurazione. Una volta che un server raggiunge uno stato noto, viene creata un'immagine del server che viene utilizzata per distribuzioni future. Ciò offre maggiore fiducia e facilità di ridimensionamento. Inoltre, le modifiche possono essere facilmente reversibili utilizzando immagini precedenti del server. Sebbene ci siano alcune sfide come tempi di compilazione più lunghi e la necessità di utilizzare strumenti aggiuntivi per la cottura e la distribuzione delle immagini, il modello immutabile offre una configurazione consolidata e testata.
 
