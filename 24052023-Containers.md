@@ -28,3 +28,18 @@ I microservizi sono parti indipendenti dell'app che comunicano tra loro tramite 
 
 ### 12-Factor Application
 Inoltre, si menziona il framework 12-Factor Application come guida per la creazione di app containerizzate, che include principi come la gestione dei log, l'esposizione dei microservizi e il mantenimento dei servizi senza stato.
+
+## Virtualizzazione vs Containerization
+L'opzione di utilizzare la containirizzazione all'interno di una virtualizzazione può offrire diversi vantaggi rispetto all'uso esclusivo di una singola tecnologia di virtualizzazione o di sola containirizzazione. Ecco alcuni motivi per cui questa combinazione può essere preferibile:
+
+1. Isolamento e flessibilità: La virtualizzazione fornisce un alto grado di isolamento tra le macchine virtuali (VM) consentendo l'esecuzione di diversi sistemi operativi. D'altra parte, la containirizzazione offre isolamento a livello di processo all'interno di un sistema operativo condiviso. Utilizzando entrambe le tecnologie, è possibile ottenere un isolamento più completo dei servizi e delle applicazioni, consentendo una maggiore flessibilità nella scelta di quali componenti eseguire all'interno di VM o container.
+
+2. Ottimizzazione delle risorse: La virtualizzazione consente di utilizzare al meglio le risorse hardware, consentendo l'esecuzione di più VM su un singolo server fisico. Tuttavia, le VM richiedono un overhead aggiuntivo in termini di risorse di sistema. L'uso dei container all'interno delle VM permette di ottimizzare ulteriormente l'utilizzo delle risorse, consentendo l'esecuzione di più applicazioni all'interno di un singolo sistema operativo condiviso.
+
+3. Velocità e leggerezza: I container sono noti per la loro leggerezza e avvio rapido. Utilizzando la virtualizzazione per ospitare i container, è possibile ottenere un avvio più veloce delle applicazioni e una maggiore efficienza nell'utilizzo delle risorse rispetto all'avvio di una VM completa. Ciò è particolarmente utile in scenari in cui è necessario ridurre il tempo di avvio e risposta delle applicazioni.
+
+4. Gestione semplificata: La combinazione di virtualizzazione e containirizzazione può semplificare la gestione dell'infrastruttura. La virtualizzazione offre funzionalità di gestione centralizzata per le VM, consentendo il provisioning, la migrazione e il bilanciamento del carico. L'uso dei container all'interno delle VM permette di gestire in modo più granulare le applicazioni e i servizi, semplificando il rilascio, l'aggiornamento e la scalabilità delle singole componenti.
+
+5. Ecosistema e supporto: Le tecnologie di virtualizzazione e containirizzazione sono ampiamente adottate e supportate dalla comunità e dalle aziende. Utilizzare entrambe le tecnologie offre la possibilità di sfruttare le risorse, gli strumenti e le best practice disponibili per entrambe le tecnologie, garantendo un ambiente più completo e supportato.
+
+In definitiva, l'uso della containirizzazione all'interno di una virtualizzazione può offrire un ambiente più flessibile, efficiente e gestibile, consentendo di sfruttare al meglio le caratteristiche di entrambe le tecnologie. La scelta dipenderà dalle specifiche esigenze dell'applicazione, delle prestazioni, della sicurezza e della gestione dell'infrastruttura.
