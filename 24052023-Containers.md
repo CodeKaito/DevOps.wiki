@@ -43,3 +43,30 @@ L'opzione di utilizzare la containirizzazione all'interno di una virtualizzazion
 5. Ecosistema e supporto: Le tecnologie di virtualizzazione e containirizzazione sono ampiamente adottate e supportate dalla comunità e dalle aziende. Utilizzare entrambe le tecnologie offre la possibilità di sfruttare le risorse, gli strumenti e le best practice disponibili per entrambe le tecnologie, garantendo un ambiente più completo e supportato.
 
 In definitiva, l'uso della containirizzazione all'interno di una virtualizzazione può offrire un ambiente più flessibile, efficiente e gestibile, consentendo di sfruttare al meglio le caratteristiche di entrambe le tecnologie. La scelta dipenderà dalle specifiche esigenze dell'applicazione, delle prestazioni, della sicurezza e della gestione dell'infrastruttura.
+
+## Virtualizzazione
+La virtualizzazione è una tecnologia che consente di creare e gestire risorse virtuali, come computer, server, dispositivi di rete o sistemi operativi, all'interno di un ambiente condiviso. In sostanza, la virtualizzazione consente di eseguire più istanze di sistemi operativi o applicazioni su un unico hardware fisico.
+
+Nell'ambito della virtualizzazione, il software chiamato "hypervisor" o "Virtual Machine Monitor (VMM)" crea e gestisce le macchine virtuali (VM). Una VM è un'istanza isolata e autonoma di un sistema operativo che può eseguire applicazioni e processi come se fosse un computer fisico separato. L'hypervisor permette alle VM di condividere le risorse hardware del server fisico in modo efficiente, assegnando loro CPU, memoria, spazio di archiviazione e risorse di rete.
+
+Ci sono due tipi principali di virtualizzazione:
+
+1. Virtualizzazione del sistema: In questo tipo di virtualizzazione, l'intero sistema operativo, incluso il kernel, viene virtualizzato. Le VM create utilizzano un hypervisor di tipo 1 o "bare metal" che viene installato direttamente sull'hardware del server. Esistono anche hypervisor di tipo 2 o "hosted" che richiedono un sistema operativo ospite preinstallato. La virtualizzazione del sistema consente di eseguire diversi sistemi operativi su un unico server fisico.
+
+2. Virtualizzazione dell'applicazione: Questo tipo di virtualizzazione consente di eseguire le applicazioni in ambienti virtualizzati, isolati dal sistema operativo ospite. I container sono una forma popolare di virtualizzazione dell'applicazione. Utilizzando tecnologie come Docker, è possibile creare, distribuire e gestire container leggeri che contengono tutte le dipendenze necessarie per l'esecuzione dell'applicazione. I container condividono il kernel del sistema operativo ospite, il che li rende più leggeri rispetto alle VM.
+
+La virtualizzazione offre numerosi vantaggi, tra cui:
+
+1. Consolidamento: Consente di eseguire più carichi di lavoro su un unico server fisico, riducendo così il numero di server richiesti e ottimizzando l'utilizzo delle risorse hardware.
+
+2. Isolamento: Le VM sono isolate l'una dall'altra, fornendo una maggiore sicurezza e protezione. Un errore o un problema in una VM non influisce sulle altre VM o sul sistema ospite.
+
+3. Scalabilità: È possibile aumentare o ridurre le risorse allocate alle VM in base alle esigenze di carico di lavoro, consentendo una scalabilità più flessibile.
+
+4. Migrazione: Le VM possono essere facilmente spostate da un server fisico all'altro senza interruzioni di servizio, consentendo la migrazione dei carichi di lavoro tra server o la gestione del bilanciamento del carico.
+
+5. Testing e sviluppo: La virtualizzazione offre un ambiente sicuro per testare nuove configurazioni di sistema, applicazioni o aggiornamenti software senza influire sulla produzione.
+
+6. Ridondanza e ripristino di emergenza: Le VM possono essere replicate su server diversi, consentendo una rapida ripresa in caso di guasti hardware o problemi di disponibilità.
+
+In definitiva, la virtualizzazione consente di ottenere un utilizzo efficiente delle risorse hardware, una maggiore flessibilità nell'esecuzione delle applicazioni e una gestione semplificata dell'infrastruttura informatica.
