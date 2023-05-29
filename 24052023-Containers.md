@@ -70,3 +70,24 @@ La virtualizzazione offre numerosi vantaggi, tra cui:
 6. Ridondanza e ripristino di emergenza: Le VM possono essere replicate su server diversi, consentendo una rapida ripresa in caso di guasti hardware o problemi di disponibilità.
 
 In definitiva, la virtualizzazione consente di ottenere un utilizzo efficiente delle risorse hardware, una maggiore flessibilità nell'esecuzione delle applicazioni e una gestione semplificata dell'infrastruttura informatica.
+
+## Virtualizzazione vs Paravirtualizzazione
+La differenza principale tra la virtualizzazione tradizionale e la paravirtualizzazione riguarda il modo in cui il sistema operativo all'interno della macchina virtuale interagisce con l'hardware fisico sottostante.
+
+Nella virtualizzazione tradizionale, viene utilizzato un hypervisor di tipo 1 o "bare metal" che virtualizza completamente l'hardware del server. Le macchine virtuali (VM) eseguono sistemi operativi non modificati e interagiscono con l'hypervisor come se fosse un hardware fisico. L'hypervisor gestisce l'accesso all'hardware e fornisce l'astrazione necessaria per far sembrare che ogni VM abbia una propria istanza dedicata di risorse hardware, come CPU, memoria e dispositivi di archiviazione.
+
+D'altra parte, la paravirtualizzazione coinvolge una collaborazione tra il sistema operativo all'interno della macchina virtuale e l'hypervisor. Nel caso della paravirtualizzazione, il sistema operativo ospite all'interno della VM è modificato per essere consapevole dell'esecuzione in un ambiente virtualizzato. Questo significa che il sistema operativo ospite utilizza interfacce specializzate, chiamate interfacce paravirtualizzate, per comunicare direttamente con l'hypervisor e accedere all'hardware sottostante. L'hypervisor fornisce le interfacce paravirtualizzate e coordina l'accesso alle risorse hardware da parte delle VM.
+
+La paravirtualizzazione offre alcuni vantaggi rispetto alla virtualizzazione tradizionale:
+
+1. Prestazioni: Poiché il sistema operativo ospite è consapevole dell'ambiente virtualizzato, può comunicare direttamente con l'hypervisor e accedere all'hardware in modo più efficiente. Ciò può portare a prestazioni superiori rispetto alla virtualizzazione tradizionale, soprattutto in carichi di lavoro intensivi.
+
+2. Flessibilità: La paravirtualizzazione può consentire funzionalità avanzate come la migrazione delle VM in tempo reale e il bilanciamento del carico, poiché il sistema operativo ospite e l'hypervisor lavorano insieme per gestire queste operazioni.
+
+3. Supporto di sistemi operativi legacy: Poiché la paravirtualizzazione richiede modifiche al sistema operativo ospite, può essere utilizzata per eseguire sistemi operativi legacy che non sono progettati per la virtualizzazione tradizionale.
+
+4. Affidabilità e sicurezza: La collaborazione tra il sistema operativo ospite e l'hypervisor consente un maggiore controllo sulla sicurezza e la gestione delle risorse, migliorando l'affidabilità complessiva del sistema.
+
+Tuttavia, la paravirtualizzazione presenta anche alcune limitazioni. Richiede la modifica del sistema operativo ospite per supportare le interfacce paravirtualizzate e quindi non è compatibile con tutti i sistemi operativi. Inoltre, richiede una maggiore coordinazione tra il sistema operativo ospite e l'hypervisor, che potrebbe comportare una complessità aggiuntiva nella gestione delle VM.
+
+In sintesi, mentre la virtualizzazione tradizionale virtualizza completamente l'hardware del server per consentire l'esecuzione di sistemi operativi non modificati, la paravirtualizzazione richiede una collaborazione tra il sistema operativo ospite e l'hypervisor attraverso interfacce specializzate per ottenere prestazioni ottimizzate e funzionalità avanzate. La scelta tra virtualizzazione tradizionale e paravirtualizzazione dipende dalle esigenze specifiche dell'ambiente e dei carichi di lavoro.
