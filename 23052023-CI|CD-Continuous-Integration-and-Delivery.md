@@ -98,6 +98,11 @@ Nel modello mutabile, i server vengono configurati utilizzando strumenti di gest
 ### Immutable version
 Il modello immutabile rappresenta l'evoluzione della gestione della configurazione. Una volta che un server raggiunge uno stato noto, viene creata un'immagine del server che viene utilizzata per distribuzioni future. Ciò offre maggiore fiducia e facilità di ridimensionamento. Inoltre, le modifiche possono essere facilmente reversibili utilizzando immagini precedenti del server. Sebbene ci siano alcune sfide come tempi di compilazione più lunghi e la necessità di utilizzare strumenti aggiuntivi per la cottura e la distribuzione delle immagini, il modello immutabile offre una configurazione consolidata e testata.
 
+1. Il codice e il sistema operativo vengono testati insieme e una volta che funzionano la configurazione rimane quella.
+2. Quando la configurazione di un server raggiunge uno stato noto, viene creata un'immagine del server che viene utilizzata per distribuzioni future.
+3. Il server immutabile garantisce fiducia e sicurezza in quanto, essendo immutabili non si possono fare modifiche, se hai bisogno di fare una modifica, crei un'altro server.
+4. Ha la peculiarità di essere anche scalabile, In quanto è possibile creare nuove istanze del server con la stessa configurazione e distribuire il carico.
+
 Entrambi i modelli sono validi, a condizione che si utilizzino server Phoenix, che possono essere riprodotti facilmente. Tuttavia, sì preferisce il modello immutabile perché il codice e il sistema operativo vengono testati insieme e una volta che funzionano, la configurazione rimane costante. Questo richiede un po' di tempo aggiuntivo nella fase di distribuzione iniziale per creare le immagini del server, ma le modifiche successive e il ridimensionamento sono più semplici.
 
 ## Deployment methods
