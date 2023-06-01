@@ -1,0 +1,11 @@
+# Azure Overview
+Microsoft Azure è una completa raccolta di servizi online che consente alle organizzazioni di sviluppare, ospitare e distribuire applicazioni senza la necessità di una propria infrastruttura fisica. Azure opera nei data center di Microsoft in tutto il mondo, accessibili tramite Internet. Offre una vasta gamma di servizi per il calcolo, lo storage e la rete.
+
+Per quanto riguarda il calcolo, Azure fornisce macchine virtuali (VM) come Infrastructure-as-a-Service (IaaS), consentendo la migrazione di applicazioni esistenti verso il cloud. Azure App Service, un'offerta Platform-as-a-Service (PaaS), semplifica l'hosting di applicazioni web e mobili astrando l'infrastruttura sottostante. Azure supporta la containerizzazione attraverso Azure Container Instances e Azure Kubernetes Service, facilitando il deployment e la gestione di applicazioni multi-container. Azure Functions offre un ambiente di esecuzione serverless per singole funzioni.
+
+Per lo storage, Azure offre Blob storage per dati non strutturati, Azure File Storage per lo storage gerarchico dei file e Azure Data Lake Storage Gen2 per applicazioni di analisi dati. Fornisce diverse opzioni per i database, tra cui Azure SQL Database per database relazionali e Azure Database per MySQL, MariaDB e PostgreSQL per database open source. Azure Synapse Analytics è una scelta adatta per i data warehouse, mentre Cosmos DB offre un database NoSQL scalabile a livello globale. Azure Cache for Redis viene utilizzato per una memorizzazione cache efficiente dei dati.
+
+I servizi di rete di Azure includono reti virtuali (VNets) per la connessione e l'isolamento delle VM, il collegamento tra più VNets attraverso VNet peering e opzioni di connettività sicura come VPN e Azure ExpressRoute per la connessione a reti locali. Inoltre, Azure comprende una vasta gamma di servizi in aree come l'intelligenza artificiale (AI) e il DevOps.
+
+Sfruttando Azure, le organizzazioni possono evitare l'onere della gestione della propria infrastruttura fisica, ottimizzare i costi pagando solo per l'effettivo utilizzo e scalare facilmente le risorse in base alle esigenze. Con le sue diverse offerte per calcolo, storage e rete, Azure offre agli sviluppatori e alle imprese flessibilità e scalabilità nelle implementazioni delle applicazioni.
+
