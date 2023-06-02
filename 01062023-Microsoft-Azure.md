@@ -54,3 +54,95 @@ La scalabilità è importante per gestire picchi di domanda. La scalabilità ver
 I set di scalabilità possono avere limiti impostati sulla scalabilità, come un numero massimo e minimo di VM. Possono essere distribuiti in una singola zona (set di scalabilità zonale) o tra zone di disponibilità (set di scalabilità regionale) per una maggiore disponibilità e scalabilità.
 
 In sintesi, le macchine virtuali offrono il controllo sul software e sui sistemi operativi. I set di disponibilità e le zone di disponibilità garantiscono un'alta disponibilità, con le zone di disponibilità che offrono una maggiore resilienza rispetto ai guasti dei data center e regionali. I set di scalabilità consentono la scalabilità orizzontale, regolando automaticamente il numero di VM in base a regole e metriche definite. La combinazione di set di scalabilità e zone di disponibilità offre la massima disponibilità e scalabilità.
+
+## Creating a Simple App
+Il processo descritto prevede il deployment di un'applicazione di esempio .NET su Azure App Service utilizzando Azure CLI e Cloud Shell. Ecco una versione riassunta dei passaggi:
+
+1. Accedere al portale di Azure e aprire il Cloud Shell.
+2. Utilizzare il comando `dotnet new webapp -n MyFirstAzureWebApp -f net6.0 && cd MyFirstAzureWebApp` per scaricare l'applicazione di esempio .NET e navigare nella sua cartella.
+3. Effettuare il deployment dell'applicazione su App Service utilizzando il comando `az webapp up --sku F1 --name <nome-app>`, dove `<nome-app>` deve essere sostituito con un nome univoco per l'applicazione.
+4. Attendere il completamento del processo di deployment.
+5. Accedere all'applicazione deployata utilizzando il link fornito, rimuovendo eventuali virgolette extra alla fine se necessario.
+6. Per apportare modifiche all'applicazione, aprire l'editor in Cloud Shell e modificare il file desiderato, ad esempio `Index.cshtml`.
+7. Salvare le modifiche e chiudere l'editor.
+8. Utilizzare il comando `az webapp up` senza specificare lo SKU o il nome per aggiornare l'applicazione con le modifiche apportate.
+9. Attendere il completamento del processo di aggiornamento.
+10. Aggiornare la pagina web per visualizzare il messaggio aggiornato.
+
+Seguendo questi passaggi, è possibile effettuare il deployment e l'aggiornamento di un'applicazione semplice utilizzando Azure CLI e Azure App Service.
+
+## App Service Plans
+Azure App Service fornisce un ambiente di esecuzione per le applicazioni web. Per utilizzarlo, devi creare un App Service Plan, che ti consente di scegliere il sistema operativo (Windows o Linux), la regione e il livello di prezzo.
+
+Nel livello di prezzo, ci sono diverse opzioni tra cui scegliere. Per lo sviluppo e il testing, puoi utilizzare il livello gratuito se hai bisogno di 60 minuti CPU al giorno. Se hai bisogno di più tempo di CPU, dovrai passare a un piano a pagamento.
+
+Il livello condiviso (Shared) ti fornisce fino a 240 minuti CPU al giorno e ti permette di condividere le risorse di calcolo con altri clienti di Azure. Ha anche un limite di 1 GB di RAM e 1 GB di storage. Puoi utilizzare un nome di dominio personalizzato con questo livello.
+
+Se hai bisogno di più risorse, puoi optare per il livello di base (Basic), che offre macchine virtuali dedicate con diverse opzioni di CPU, memoria e 10 GB di storage.
+
+Il livello standard (Standard) offre le stesse opzioni di CPU e memoria del livello di base, ma con 50 GB di storage e supporto per il ridimensionamento automatico. Puoi utilizzare fino a 10 istanze di macchine virtuali.
+
+Il livello premium (Premium) offre opzioni con maggiore CPU, memoria e storage, e ti consente di utilizzare fino a 30 istanze di macchine virtuali nella maggior parte delle regioni di Azure.
+
+Infine, il livello isolato (Isolated) offre un ambiente privato e dedicato con una rete virtuale separata. Puoi utilizzare fino a 100 istanze di macchine virtuali.
+
+## Azure Archives and Storage
+Se c'è bisogno di archiviare dati su Azure senza richiedere un database completo, Azure Storage offre una soluzione ideale. Fornisce un'opzione durevole e altamente disponibile per l'archiviazione ridondante dei dati. I dati vengono automaticamente crittografati per garantire la sicurezza e possono essere gestiti con un controllo di accesso dettagliato. Azure Storage è altamente scalabile e consente l'aggiunta di ulteriori dati senza la necessità di approvvigionare hardware aggiuntivo. Esiste un limite di 5 petabyte di spazio di archiviazione, ma è possibile richiedere supporto da Azure per necessità di spazio superiori. Il servizio di archiviazione su Azure è gestito, eliminando la necessità di occuparsi della manutenzione. Inoltre, è accessibile tramite il web.
+
+Azure Storage supporta quattro tipi di dati: blobs, file, code e tabelle. Tutti questi tipi di dati possono essere archiviati all'interno di un singolo account di archiviazione, con una sezione separata dedicata a ciascuno di essi. Per quanto riguarda i blobs, è necessario creare un contenitore per organizzare i file prima di caricarli. Azure Files, invece, offre un'opzione di archiviazione file con una struttura gerarchica simile a un filesystem e compatibile con SMB, consentendo di spostare facilmente server file in locale su Azure.
+
+Per quanto riguarda l'archiviazione blob, è un modo economico per memorizzare file come documenti, video o log. Azure Data Lake Storage Gen2 offre un'opzione per l'archiviazione blob gerarchica, che consente di organizzare i dati in modo più strutturato. Azure Storage offre inoltre diverse opzioni di accesso a livelli per ottimizzare i costi di archiviazione. Questi livelli includono l'archiviazione "calda" per i dati frequentemente accessibili, l'archiviazione "fredda" per i dati a cui si accede raramente e l'archiviazione a lungo termine per i dati a cui si accede estremamente di rado.
+
+Per garantire la ridondanza dei dati, Azure Storage offre diverse opzioni di ridondanza, tra cui l'archiviazione con ridondanza locale, l'archiviazione con ridondanza di zona, l'archiviazione con ridondanza geografica e l'archiviazione con ridondanza geografica di sola lettura. Ogni opzione offre un livello diverso di protezione dei dati in caso di disastro o interruzione. L'archiviazione con ridondanza geografica di sola lettura, ad esempio, consente di leggere i dati da una seconda area in caso di disastro regionale. 
+
+In sintesi, Azure Storage fornisce un'ampia gamma di funzionalità per l'archiviazione dei dati, garantendo la durabilità, la sicurezza e la scalabilità. Offre anche diverse opzioni di accesso e ridondanza per soddisfare le esigenze specifiche dell'utente.
+
+## Azure Active Directory
+Azure AD svolge il ruolo di sistema di gestione delle identità e degli accessi per gli ambienti IT. Supporta vari metodi di autenticazione, inclusi l'autenticazione a più fattori e le opzioni di autenticazione senza password. L'aggiornamento a Azure AD Premium sblocca funzionalità aggiuntive come l'accesso condizionale per l'applicazione di politiche basate su utenti e dispositivi. L'organizzazione degli utenti in gruppi e l'utilizzo di regole di appartenenza dinamiche semplifica la gestione e garantisce che gli utenti siano assegnati correttamente ai gruppi pertinenti.
+
+Azure AD è un sistema di gestione delle identità e degli accessi che consente di concedere l'accesso alle persone necessarie in un ambiente IT. Può essere utilizzato per l'autenticazione Single Sign-On (SSO) tra ambienti locali e applicazioni cloud, inclusi Microsoft 365. Azure AD offre vari metodi di autenticazione, tra cui l'autenticazione a più fattori (MFA) e l'autenticazione senza password utilizzando dispositivi hardware e biometria. L'aggiornamento a Azure AD Premium offre funzionalità aggiuntive come l'accesso condizionale per l'applicazione di politiche di sicurezza basate su utenti e dispositivi. La gestione degli utenti tramite gruppi e l'utilizzo di regole di appartenenza dinamiche semplifica l'assegnazione corretta degli utenti ai gruppi pertinenti. Azure AD è un servizio gestito che evita la necessità di gestire l'infrastruttura sottostante.
+
+### Azure AD Features
+Azure Active Directory è un servizio complesso e ricco di funzionalità fornito da Microsoft. Nella lezione, vengono esaminate alcune delle sue caratteristiche chiave. La funzionalità Identity Protection esegue il rilevamento automatizzato dei rischi, come tentativi di accesso da indirizzi IP anonimi o posizioni inaspettate, e può intraprendere azioni come richiedere l'autenticazione multifattore o bloccare un tentativo di accesso rischioso. L'opzione di configurare manualmente i rischi rilevati o di utilizzare un sistema di gestione delle informazioni e degli eventi di sicurezza personalizzato è disponibile.
+
+Il servizio Privileged Identity Management (PIM) è progettato per prevenire l'accesso non autorizzato agli account amministratori, che hanno accesso privilegiato. PIM limita l'accesso degli amministratori solo alle persone che ne hanno bisogno, impone requisiti aggiuntivi prima di consentire azioni privilegiate e mantiene una traccia delle attività degli amministratori. Le revisioni dell'accesso regolari sono consigliate per garantire che solo le persone autorizzate abbiano privilegi amministrativi.
+
+PIM offre anche l'accesso appena-in-tempo per controllare l'uso degli account amministratore. Gli utenti idonei richiedono l'attivazione di un ruolo elevato, che può richiedere autenticazione multifattore e una motivazione per la richiesta. Se l'approvazione è richiesta, devono attendere l'attivazione da parte di un approvatore. L'attivazione ha una durata limitata e deve essere richiesta nuovamente al termine.
+
+Azure AD offre anche la funzionalità External Identities per fornire accesso ospite a persone esterne all'organizzazione. Ciò consente agli utenti esterni di utilizzare le proprie identità attraverso un provider di identità separato, come il sistema di identità della propria organizzazione o piattaforme sociali come Facebook o Google. La funzionalità External Identities include la collaborazione B2B, la connessione diretta B2B e Azure AD B2C per supportare la collaborazione con partner, fornitori e clienti esterni.
+
+In sintesi, Azure Active Directory offre una vasta gamma di funzionalità per la gestione dell'identità e l'accesso sicuro alle risorse, inclusi il rilevamento dei rischi, il controllo degli account amministratori e la gestione delle identità esterne.
+
+### Azure AD Domain Services
+
+Se si desidera migrare le applicazioni locali su Azure, un potenziale problema potrebbe sorgere se queste applicazioni utilizzano protocolli di autenticazione legacy, come NTLM o Kerberos. Esistono alcune soluzioni per affrontare questo problema. È possibile far autenticare gli utenti di Azure al proprio Active Directory locale, anche se probabilmente non è l'opzione ideale se si sta cercando di migrare su Azure.
+
+Un'altra possibilità è eseguire i controller di dominio di Active Directory su Azure e replicarli con l'Active Directory locale. In questo modo, gli utenti di Azure possono autenticarsi ai controller di dominio in esecuzione su Azure anziché nell'ambiente locale. Il problema di questa soluzione è che si dovrebbe mantenere questi server applicando regolarmente patch e svolgendo altre attività di gestione, come il backup.
+
+Un'alternativa è utilizzare Azure AD Domain Services (o Azure AD DS), che è un'implementazione gestita. Si occupa dell'esecuzione e della manutenzione dei controller di dominio.
+
+Oltre al supporto dei protocolli di autenticazione legacy menzionati in precedenza, ecco alcune altre funzionalità offerte da Azure AD DS. Può supportare applicazioni che utilizzano LDAP, acronimo di Lightweight Directory Access Protocol, uno standard aperto comunemente utilizzato per accedere a directory come Active Directory.
+
+Molte organizzazioni uniscono i propri computer Windows 10 a un dominio Active Directory. In questo modo, gli amministratori di sistema possono utilizzare le impostazioni di gruppo per mantenere tali computer in modo coerente. Ad esempio, possono creare una politica di gruppo che configura le stesse impostazioni di sicurezza per tutti i computer in quel dominio. Azure AD DS supporta sia l'unione dei computer a domini che l'applicazione delle impostazioni di gruppo.
+
+## Manage Azure Costs and TCO Calculator
+Se un'organizzazione sta considerando di migrare i propri carichi di lavoro IT da un data center in loco ad Azure, uno dei primi passi da compiere è confrontare i costi dei due ambienti. Questo compito può risultare sfidante poiché implica la determinazione dei costi dei servizi Azure e l'inclusione di tutte le spese correnti relative all'infrastruttura in loco, come hardware, software, elettricità, immobili e manodopera.
+
+Fortunatamente, Microsoft offre uno strumento utile chiamato Total Cost of Ownership (TCO) Calculator. Esso utilizza le medie del settore per i costi in loco e le equivalenti tariffe in Azure. Il calcolatore funziona in tre fasi. In primo luogo, è necessario definire i carichi di lavoro, suddividendoli in categorie quali server, database, archiviazione e rete. In secondo luogo, è possibile regolare le assunzioni utilizzate dal TCO Calculator per riflettere circostanze specifiche, come la personalizzazione dei costi dell'elettricità. In terzo luogo, è possibile visualizzare il rapporto che consente di confrontare i costi nel periodo temporale scelto, che può variare da uno a cinque anni.
+
+A titolo di esempio, supponiamo che un'organizzazione intenda migrare i seguenti carichi di lavoro su Azure: 20 server web in esecuzione su Hyper-V, due server SQL fisici e un terabyte di archiviazione. Il TCO Calculator, al quale è possibile accedere anche senza un abbonamento Azure, può essere utilizzato prima della migrazione.
+
+Per iniziare, è necessario definire i carichi di lavoro. Nel caso del carico di lavoro "Server web", le informazioni da inserire riguardano l'attuale configurazione in loco, specificando server Windows in esecuzione su Hyper-V come macchine virtuali con una licenza Windows Datacenter. In questo esempio, ci sono 20 macchine virtuali con 8 core e 16 gigabyte di RAM per macchina virtuale. La preferenza di ottimizzazione è impostata su "CPU" per trovare una corrispondenza esatta con la configurazione specificata. Altre opzioni, come l'abilitazione della compatibilità con Windows Server 2008, sono necessarie solo se applicabili. In questo caso, viene definito solo un carico di lavoro.
+
+Passando al carico di lavoro "Server SQL", sono presenti due server di database. Le opzioni predefinite corrispondono all'esempio, ma il numero di server viene regolato su 2, ognuno con 2 processori, 4 core per processore e 8 gigabyte di RAM. Il servizio Azure scelto è "SQL Database Managed Instance", con un requisito di 1000 gigabyte di archiviazione di backup.
+
+Nella sezione archiviazione, la capacità è già impostata su un terabyte, ma vengono specificate ulteriori quantità per l'archiviazione di backup e di archivio. Nella sezione rete, la larghezza di banda in uscita è impostata su 10 terabyte, che rappresenta il trasferimento mensile di dati di questi carichi di lavoro nell'ambiente in loco.
+
+Dopo aver completato le definizioni dei
+
+ carichi di lavoro, è possibile regolare le assunzioni. Valute, copertura di Microsoft Software Assurance, costi dell'elettricità e costi del personale IT sono alcune delle variabili che possono essere modificate. Una volta finalizzate le assunzioni, si può procedere al passo successivo.
+
+Il TCO Calculator mostra i potenziali risparmi di costi ottenibili mediante la migrazione dei carichi di lavoro su Azure. Vengono presentati i dettagli dei costi in loco rispetto ai costi in Azure, e se necessario, è possibile rivedere le assunzioni per affinare l'accuratezza dei costi in loco. Inoltre, è possibile regolare il periodo temporale per osservare i risparmi di costi su un periodo più breve.
+
+Con questo si conclude la panoramica del TCO Calculator.
+
