@@ -144,5 +144,75 @@ Dopo aver completato le definizioni dei
 
 Il TCO Calculator mostra i potenziali risparmi di costi ottenibili mediante la migrazione dei carichi di lavoro su Azure. Vengono presentati i dettagli dei costi in loco rispetto ai costi in Azure, e se necessario, è possibile rivedere le assunzioni per affinare l'accuratezza dei costi in loco. Inoltre, è possibile regolare il periodo temporale per osservare i risparmi di costi su un periodo più breve.
 
-Con questo si conclude la panoramica del TCO Calculator.
+## Azure Virtual Machines Scale Set
+I set di scalabilità di macchine virtuali (VMSS) sono gruppi di macchine virtuali (VM) identiche e con bilanciamento del carico in Azure. Offrono vantaggi quali disponibilità elevata, gestione centralizzata e scalabilità. Le applicazioni in esecuzione su VMSS beneficiano della ridondanza e delle prestazioni migliorate. I servizi di bilanciamento del carico distribuiscono le richieste dell'applicazione tra le istanze nel set di scalabilità. La manutenzione e gli aggiornamenti possono essere eseguiti senza tempi di inattività distribuendo le richieste ad altre istanze disponibili.
 
+VMSS semplifica la creazione e la gestione di più macchine virtuali con la stessa configurazione. Possono essere usati con i servizi di bilanciamento del carico di Azure per la distribuzione del traffico o con il gateway applicazione di Azure per la distribuzione avanzata di livello sette o la terminazione SSL. Le zone di disponibilità possono essere usate per garantire che le istanze siano distribuite nei data center di Azure.
+
+Il vantaggio principale di VMSS è il ridimensionamento automatico basato sulla domanda di risorse. Man mano che la domanda aumenta, è possibile aggiungere istanze VM e, man mano che la domanda diminuisce, le istanze possono essere ridotte, riducendo al minimo i costi. VMSS può supportare fino a 1000 istanze di macchine virtuali con immagini di macchine virtuali fornite da Azure o 600 istanze con immagini personalizzate.
+
+Rispetto ai gruppi manuali di macchine virtuali, VMSS offre scalabilità, bilanciamento del carico, distribuzione e monitoraggio automatizzati. La distribuzione di un set di scalabilità non comporta costi aggiuntivi oltre ai costi di istanza VM, bilanciamento del carico e archiviazione. Monitoraggio di Azure per macchine virtuali e Application Insights può essere usato per monitorare le prestazioni di VMSS e le informazioni dettagliate sull'applicazione.
+
+Il ridimensionamento può essere eseguito in due modi: ridimensionamento verticale (ridimensionamento in su e in giù) e ridimensionamento in orizzontale (ridimensionamento in entrata e in uscita).
+
+Il ridimensionamento verticale implica l'aggiornamento o il downgrade di una macchina virtuale esistente a una configurazione più potente o meno potente. In Azure, ciò significa ridimensionare la VM con più o meno risorse come RAM e CPU. Il ridimensionamento verticale richiede il riavvio della macchina virtuale.
+
+Il ridimensionamento orizzontale, invece, gestisce l'aumento del carico aggiungendo o rimuovendo istanze di VM in un set di scalabilità mantenendo le stesse dimensioni di VM. Anziché aumentare le dimensioni delle macchine virtuali, si aumenta il numero di macchine virtuali nel set di scalabilità. Ciò è utile per i siti Web o le applicazioni Web rivolti al pubblico, consentendo di soddisfare la domanda senza causare interruzioni.
+
+Microsoft consiglia il ridimensionamento orizzontale quando possibile. Offre flessibilità e scalabilità senza la necessità di riavviare la VM. Il ridimensionamento verticale può essere utile per scenari specifici, come il ridimensionamento dei server durante i fine settimana per risparmiare sui costi di calcolo.
+
+### Tools
+Gli strumenti di gestione della configurazione sono essenziali per la gestione delle configurazioni delle macchine virtuali (VM) e sono disponibili diversi strumenti popolari. Ansible è un motore di automazione che utilizza playbook e moduli per configurare le VM. Chef e Puppet sono piattaforme di automazione pronte per l'azienda che richiedono l'installazione di agenti sulle VM di destinazione per comunicare con i server centralizzati che contengono le configurazioni.
+
+Cloud-INIT è uno strumento di personalizzazione delle macchine virtuali Linux utilizzato durante l'avvio iniziale per installare pacchetti, scrivere file e configurare utenti e sicurezza. Non richiede agenti o passaggi aggiuntivi.
+
+L'estensione dello script personalizzato di Azure consente il download e l'esecuzione di script su macchine virtuali Linux e Windows. Viene comunemente utilizzato durante la creazione della macchina virtuale, ma può essere utilizzato anche in seguito.
+
+Le estensioni delle macchine virtuali di Azure sono piccole applicazioni usate per le attività di configurazione e automazione successive alla distribuzione, ad esempio la configurazione delle macchine virtuali, l'installazione delle applicazioni e la distribuzione di soluzioni di monitoraggio e sicurezza.
+
+PowerShell DSC (Desired State Configuration) è una piattaforma di gestione usata per specificare le configurazioni per i computer di destinazione. Assicura che le macchine virtuali rimangano configurate come richiesto installando il software e definendo la configurazione desiderata. In ogni macchina virtuale di destinazione deve essere distribuito un motore di Gestione configurazione locale (LCM), che comunica con un server di pull centrale per fornire le configurazioni e segnalare la conformità.
+
+Questi strumenti forniscono varie opzioni per gestire e automatizzare in modo efficiente le configurazioni delle macchine virtuali in base a esigenze e requisiti specifici.
+
+#### Per installare un IIS su una macchina, bisogna farlo da Azure, e non dalla VM stessa.
+
+## Azure Compute Infrastructure
+Garantire disponibilità e scalabilità elevate per le macchine virtuali comporta l'utilizzo di set di disponibilità, zone di disponibilità, backup a livello di area e set di scalabilità.
+
+Le macchine virtuali (VM) sono parte integrante dell'infrastruttura organizzativa e offrono il controllo su software e sistemi operativi. L'elevata disponibilità è fondamentale per le applicazioni mission-critical e Microsoft fornisce servizi per raggiungere questo obiettivo. La disponibilità imposta le VM di gruppo per gestire i tempi di inattività pianificati e non pianificati, utilizzando i domini di aggiornamento per la manutenzione pianificata e i domini di errore per la protezione dai guasti hardware.
+
+Per una protezione avanzata contro i guasti del data center, le zone di disponibilità offrono zone fisicamente separate all'interno di un'area di Azure. La distribuzione di più repliche di macchine virtuali in diverse zone di disponibilità garantisce un funzionamento continuo.
+
+Nei casi che richiedono una maggiore disponibilità, è possibile utilizzare più regioni. Il backup delle macchine virtuali in un'altra area consente la sostituzione temporanea in caso di interruzione dell'area. Le coppie di aree geografiche di Azure devono essere prese in considerazione per l'archiviazione dei backup delle macchine virtuali, poiché Microsoft dà la priorità al ripristino nelle aree associate.
+
+La scalabilità si ottiene attraverso il ridimensionamento verticale e orizzontale. Il ridimensionamento verticale comporta l'aumento delle dimensioni delle singole macchine virtuali, mentre il ridimensionamento orizzontale comporta l'aggiunta di più macchine virtuali. Per supportare il ridimensionamento orizzontale, le applicazioni devono essere stateless e archiviare i dati in un datastore esterno condiviso.
+
+I set di scalabilità forniscono i mezzi per regolare automaticamente il numero di macchine virtuali in base a regole e metriche definite, ad esempio l'utilizzo della CPU o la memoria disponibile. È possibile impostare limiti per controllare il comportamento di scalabilità e i set di scalabilità possono essere distribuiti all'interno di una singola zona o tra zone di disponibilità per la massima disponibilità e scalabilità.
+
+La combinazione di set di scalabilità con zone di disponibilità offre disponibilità e scalabilità ottimali per le macchine virtuali.
+
+### Azure Backup and Azure Site Recovery
+Backup e Site Recovery di Azure forniscono soluzioni complete per il backup, la continuità aziendale e il ripristino di emergenza, sia per gli ambienti Azure che locali.
+
+Backup di Azure è una soluzione completa per la continuità aziendale e il ripristino di emergenza che funziona sia con risorse locali che di Azure. Offre diversi componenti per gestire vari scenari. Il backup delle macchine virtuali dell'infrastruttura distribuita come servizio di Azure esegue in modo specifico il backup delle macchine virtuali di Azure, mentre l'agente di backup di Azure supporta le macchine virtuali basate su cloud e locali, nonché i server fisici. System Center DPM è una soluzione di backup versatile in grado di gestire diversi carichi di lavoro ad eccezione di Oracle e il server di backup di Azure è simile ma non richiede una licenza di System Center né supporta il backup su nastro.
+
+Per abilitare i backup, puoi usare un insieme di credenziali di Servizi di ripristino e impostare criteri di backup per tutte le macchine virtuali nella stessa area. L'archiviazione con ridondanza geografica è consigliata per l'insieme di credenziali per garantire la resilienza contro le interruzioni a livello di area. Per il backup dei dati locali, è possibile usare il servizio di importazione/esportazione di Azure per trasferire grandi quantità di dati tramite dischi fisici.
+
+Il servizio Site Recovery si concentra sul ripristino rapido in caso di interruzioni eseguendo il failover in un'altra posizione. Supporta scenari di failover da Azure ad Azure, da locale ad Azure e da locale a sito secondario. Il processo prevede la configurazione di diversi componenti come configurazione, processo e server di destinazione master, nonché l'installazione del servizio Mobility o del provider di ripristino del sito, a seconda dello scenario e della piattaforma.
+
+Sono disponibili diverse opzioni del punto di ripristino per il failover, tra cui Punto di ripristino più recente, Più recente elaborato, Più recente coerente con l'applicazione, Più recente elaborato su più macchine virtuali, Più recente coerente con più applicazioni su più macchine virtuali e punto di ripristino personalizzato, ciascuno con i propri compromessi tra l'obiettivo del tempo di ripristino e l'obiettivo del punto di ripristino.
+
+### Designing Solutions for Serverless Computing
+Funzioni di Azure e App per la logica di Azure sono soluzioni senza server che semplificano lo sviluppo eliminando i problemi relativi all'infrastruttura e consentendoti di concentrarti sulla scrittura di codice o sulla definizione visiva di flussi di lavoro per gestire eventi o trigger specifici.
+
+L'elaborazione serverless è una tendenza popolare in cui l'infrastruttura viene sottratta e il provider di servizi la gestisce. Funzioni di Azure è un servizio senza server ampiamente utilizzato in Azure. Consente di scrivere codice che viene eseguito in risposta a eventi o trigger specifici. I trigger possono provenire da vari servizi di Azure come l'archiviazione BLOB, l'hub eventi o le richieste HTTP. Funzioni di Azure crea automaticamente binding di input per semplificare l'accesso ai dati del trigger.
+
+È inoltre possibile creare le proprie associazioni di input e output utilizzando una sintassi dichiarativa. Ciò evita la necessità di scrivere codice per la connessione a origini dati o sink. Nei casi in cui sono necessari flussi di lavoro più complessi o per orchestrare più funzioni, Durable Functions, un'estensione di Funzioni di Azure, consente di creare funzioni dell'agente di orchestrazione per chiamate di funzioni sincrone e asincrone.
+
+Funzioni di Azure usa principalmente il piano a consumo, in cui le risorse vengono allocate quando la funzione viene attivata e deallocate al termine. Questo modello si ridimensiona automaticamente per gestire carichi elevati e paghi solo per le risorse utilizzate durante l'esecuzione della funzione. Tuttavia, ci sono situazioni in cui è preferibile un piano di servizio app, ad esempio quando le funzioni devono essere eseguite continuamente, superare il tempo massimo di esecuzione o richiedere il supporto Linux.
+
+App per la logica di Azure è un altro servizio senza server fornito da Microsoft. Ti consente di creare flussi di lavoro visivamente utilizzando trigger e azioni senza scrivere codice personalizzato. Le app per la logica sono integrate con vari servizi di Azure e connettori esterni, consentendo interazioni con diversi sistemi e servizi.
+
+Le app per la logica possono essere usate per creare flussi di lavoro, ad esempio la copia di file da un contenitore di archiviazione BLOB a un altro. I trigger vengono definiti per monitorare gli eventi e le azioni vengono aggiunte per eseguire attività specifiche, come la copia del file. Le app per la logica possono connettersi a servizi di Azure, prodotti di terze parti e persino server locali.
+
+### Designing Microservices-Based Solutions
