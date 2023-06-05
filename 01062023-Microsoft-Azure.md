@@ -215,4 +215,27 @@ App per la logica di Azure è un altro servizio senza server fornito da Microsof
 
 Le app per la logica possono essere usate per creare flussi di lavoro, ad esempio la copia di file da un contenitore di archiviazione BLOB a un altro. I trigger vengono definiti per monitorare gli eventi e le azioni vengono aggiunte per eseguire attività specifiche, come la copia del file. Le app per la logica possono connettersi a servizi di Azure, prodotti di terze parti e persino server locali.
 
-### Designing Microservices-Based Solutions
+### Designing an Azure Microsoft Compute Infrastructure
+- Gli availability sets aiutano le applicazioni a sopravvivere a interruzioni pianificate e non pianificate raggruppando le VM e configurando i domini di aggiornamento e i domini di errore.
+- I domini di aggiornamento raggruppano le VM per riavvii simultanei, con un valore predefinito di 5 domini di aggiornamento che possono essere personalizzati tra 2 e 20.
+- I domini di errore proteggono le VM da interruzioni non pianificate all'interno dello stesso datacenter, con un massimo di 2 o 3 domini di errore a seconda della regione.
+- Le availability zones offrono protezione contro le interruzioni dei datacenter posizionando le VM in zone fisicamente separate all'interno di una regione di Azure.
+- Per proteggersi dalle interruzioni a livello regionale, è necessario utilizzare più regioni, tenendo conto delle coppie di regioni per la selezione della regione di backup.
+- La scalabilità verticale prevede l'utilizzo di VM più grandi, mentre la scalabilità orizzontale prevede l'utilizzo di più VM. I set di scalabilità con metriche di autoscaling offrono scalabilità e disponibilità in tutte le availability zones.
+- Azure IaaS VM Backup effettua il backup delle VM di Azure, mentre Azure Backup Agent supporta le VM basate su cloud, locali e i server fisici (solo Windows). I backup vengono archiviati in un Recovery Services vault.
+- System Center DPM e Azure Backup Server possono effettuare il backup di qualsiasi cosa tranne Oracle, archiviando i backup in un Recovery Services vault o su un disco locale. DPM può anche archiviare i backup su nastro.
+- Il Recovery Services vault è il modo più semplice per applicare una policy di backup a un gran numero di VM.
+- Il servizio Site Recovery supporta scenari di failover: da Azure a Azure, da locale ad Azure e da locale a sito secondario. Per i server fisici o VMware, è necessario un Configuration server, un Process server e un master target server. Per Hyper-V, è necessario installare Azure Site Recovery Provider e l'agente di Recovery Services su ogni host o nodo cluster Hyper-V. Sono disponibili diversi punti di ripristino, con "Latest" come valore predefinito.
+- Azure Functions è l'offerta serverless principale di Microsoft, basata sugli eventi e invocata tramite trigger specificati, con input e output configurati tramite bindings. Durable Functions consente la creazione di funzioni orchestrator.
+- Azure Logic Apps è più semplice rispetto ad Azure Functions e non richiede la scrittura di codice. Viene invocato utilizzando trigger specificati.
+- I container vengono utilizzati per implementare l'architettura a microservizi. Azure Container Instances è adatto a requisiti semplici, mentre Azure Kubernetes Service o Azure Service Fabric sono alternative consigliate.
+- Azure API Management funge da gateway tra i client e i microservizi, gestendo compiti di gestione come sicurezza, monitoraggio, analisi e limitazione del traffico.
+- Azure App Service Web Apps viene comunemente utilizzato per distribuire applicazioni web senza un'architettura a microservizi. I deployment slots consentono di avere più version
+
+i dell'app in slot diversi e di scambiare lo slot di staging con quello di produzione quando si è pronti.
+- Il miglioramento delle prestazioni delle app web può essere ottenuto tramite la scalabilità, la memorizzazione nella cache con Azure Redis Cache e l'utilizzo di una rete di distribuzione dei contenuti per servire contenuti statici agli utenti in diverse regioni geografiche.
+- Per rendere un'app web altamente disponibile, viene distribuita una copia di backup nella regione associata e viene utilizzato Azure Traffic Manager per la gestione del routing durante un failover.
+- Il livello di servizio Isolated è adatto per le app web che richiedono più di 20 istanze, un rapporto memoria-CPU elevato o isolamento di rete sicuro.
+- Le API web possono essere ospitate creando un'API App in Azure App Service e vengono protette utilizzando Azure Active Directory o AAD B2C per le app web e mobili rivolte ai clienti. Il servizio di gestione delle API può anche fungere da gateway per le API.
+- Azure Batch è consigliato per l'esecuzione di applicazioni HPC, che prevede il caricamento dell'applicazione e dei file di dati in Azure Storage, la creazione di un pool di nodi di calcolo, la creazione di un job e l'aggiunta di attività al job. Spesso è possibile utilizzare le VM a bassa priorità per risparmiare denaro.
+- Progettare soluzioni Azure implica l'utilizzo di macchine virtuali, calcolo serverless e microservizi; progettare soluzioni web utilizzando Azure App Service e l'esecuzione di applicazioni intensive dal punto di vista del calcolo utilizzando Azure Batch.
