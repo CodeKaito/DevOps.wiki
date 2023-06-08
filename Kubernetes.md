@@ -183,6 +183,15 @@ Quando viene eseguito il comando "kubectl get services", vengono visualizzate le
 
 Questo comando è utile per ottenere una panoramica dei servizi nel cluster Kubernetes e verificare lo stato e le informazioni di connessione dei servizi esistenti.
 
+## kubectl create -f 1.2-web_service.yaml
+Il comando "kubectl create -f 2.1-web_service.yaml" viene utilizzato per creare un oggetto di tipo Service nel cluster Kubernetes utilizzando le informazioni specificate nel file YAML "2.1-web_service.yaml".
+
+Il flag "-f" indica che si sta specificando un file YAML per la creazione dell'oggetto. Il nome del file "2.1-web_service.yaml" può variare a seconda del contesto.
+
+Il file YAML contiene la definizione del Service, che specifica le proprietà come il nome del Service, il tipo di Service, le porte esposte e le regole di selezione dei Pod di destinazione. Queste informazioni verranno utilizzate da Kubernetes per creare il Service corrispondente nel cluster.
+
+Quando viene eseguito il comando "kubectl create -f 2.1-web_service.yaml", Kubernetes legge il file YAML, interpreta le informazioni contenute al suo interno e crea il Service nel cluster in base a tali informazioni.
+
 ## kubectl describe service webserver
 Il comando "kubectl describe service webserver" viene utilizzato per ottenere una descrizione dettagliata del servizio chiamato "webserver" nel tuo cluster Kubernetes. Questo comando fornisce informazioni più approfondite sul servizio, inclusi i dettagli relativi all'indirizzo IP, alle porte e alle etichette associate.
 
@@ -205,5 +214,162 @@ Il comando "kubectl describe nodes" viene utilizzato per ottenere informazioni d
 Il comando "grep -i addresses -A 1" viene utilizzato per filtrare i risultati della descrizione dei nodi e mostrare solo le informazioni relative agli indirizzi IP dei nodi. La parte "-i" specifica di ignorare la distinzione tra maiuscole e minuscole, mentre "addresses" indica la parola chiave da cercare nella descrizione. La parte "-A 1" indica di includere una riga aggiuntiva dopo ogni corrispondenza trovata.
 
 In sostanza, il comando "kubectl describe nodes | grep -i addresses -A 1" filtra la descrizione dei nodi e visualizza le righe contenenti la parola "addresses", insieme a una riga aggiuntiva successiva, che potrebbe includere gli indirizzi IP dei nodi nel cluster Kubernetes.
+
+## kubectl create -f 3.1-namespace.yaml
+Il comando "kubectl create -f 3.1-namespace.yaml" viene utilizzato per creare un oggetto di tipo Namespace nel cluster Kubernetes utilizzando le informazioni specificate nel file YAML "3.1-namespace.yaml".
+
+Il flag "-f" indica che si sta specificando un file YAML per la creazione dell'oggetto. Il nome del file "3.1-namespace.yaml" può variare a seconda del contesto.
+
+Il file YAML contiene la definizione del Namespace, che specifica il nome del Namespace che si desidera creare nel cluster.
+
+Quando viene eseguito il comando "kubectl create -f 3.1-namespace.yaml", Kubernetes legge il file YAML, interpreta le informazioni contenute al suo interno e crea il Namespace corrispondente nel cluster in base a tali informazioni. Il Namespace fornisce un'unità di isolamento logico all'interno del cluster, consentendo di organizzare e gestire le risorse in modo separato.
+
+## kubectl create -f 3.2-multi_container.yaml -n microservice
+Il comando "kubectl create -f 3.2-multi_container.yaml -n microservice" viene utilizzato per creare gli oggetti nel cluster Kubernetes utilizzando le informazioni specificate nel file YAML "3.2-multi_container.yaml" e nel Namespace "microservice".
+
+Il flag "-f" indica che si sta specificando un file YAML per la creazione degli oggetti. Il nome del file "3.2-multi_container.yaml" può variare a seconda del contesto.
+
+Il flag "-n" indica il Namespace in cui verranno creati gli oggetti. Nel caso specifico, il Namespace è "microservice".
+
+Il file YAML "3.2-multi_container.yaml" contiene la definizione di più oggetti, ad esempio Pod, Service o Deployment, che vengono creati all'interno del Namespace specificato. Questi oggetti possono contenere più container all'interno di essi, che verranno eseguiti insieme e condividono risorse e spazio di rete all'interno del Pod.
+
+Quando viene eseguito il comando "kubectl create -f 3.2-multi_container.yaml -n microservice", Kubernetes legge il file YAML, interpreta le informazioni contenute al suo interno e crea gli oggetti specificati nel Namespace "microservice" del cluster. Questi oggetti possono essere configurati per eseguire più container all'interno di un singolo Pod, consentendo la creazione di applicazioni con componenti interconnessi che possono comunicare tra loro all'interno dello stesso Pod.
+
+## kubectl get -n microservice pod app
+Il comando "kubectl get -n microservice pod app" viene utilizzato per ottenere informazioni sullo stato dei pod nel namespace "microservice". In particolare, il comando recupera le informazioni sul pod chiamato "app".
+
+Quando viene eseguito questo comando, vengono visualizzati i risultati in una tabella che include diverse colonne di informazioni sui pod, come il nome, lo stato attuale, l'indirizzo IP, lo stato di accensione/spegnimento e altri dettagli.
+
+Questo comando è utile per ottenere una panoramica dei pod presenti nel namespace specificato e per verificare il loro stato e altre informazioni di base. Può essere utilizzato per monitorare l'esecuzione dei pod e verificare se sono in uno stato corretto o se necessitano di interventi.
+
+## kubectl describe -n microservice pod app
+Il comando "kubectl describe -n microservice pod app" viene utilizzato per ottenere una descrizione dettagliata di un pod specifico chiamato "app" all'interno del namespace "microservice".
+
+Quando viene eseguito questo comando, vengono fornite informazioni sul pod come lo stato attuale, gli eventi correlati al pod, le condizioni, gli indirizzi IP, le etichette, le risorse assegnate, i volumi montati, i container all'interno del pod e altre informazioni pertinenti.
+
+La descrizione dettagliata restituita da questo comando è utile per diagnosticare e risolvere problemi correlati a un pod specifico. Fornisce una visione completa dello stato e delle caratteristiche del pod, consentendo di identificare eventuali problemi o configurazioni errate.
+
+## kubectl logs -n microservice app counter --tail 10
+Il comando "kubectl logs -n microservice app counter --tail 10" viene utilizzato per visualizzare gli ultimi 10 log generati dal container denominato "counter" all'interno del Pod nel Namespace "microservice". Il flag "--tail 10" specifica che vogliamo visualizzare solo gli ultimi 10 log.
+
+Questo comando è utile per ottenere una visione limitata dei log recenti di un'applicazione all'interno del container. Può essere utile per esaminare gli eventi precedenti o gli errori recenti senza dover visualizzare l'intero registro dei log. È particolarmente utile quando si desidera ottenere solo una breve panoramica dei log più recenti senza dover scorrere un ampio elenco di log.
+
+## kubectl logs -n microservice poller -f
+Il comando "kubectl logs -n microservice poller -f" viene utilizzato per visualizzare in tempo reale i log del container denominato "poller" all'interno di un Pod nel Namespace "microservice". Il flag "-f" abilita il "follow mode", che consente di visualizzare continuamente i nuovi log che vengono generati dal container mentre viene eseguito.
+
+Questo comando è utile per monitorare in tempo reale le attività o per il debug di un'applicazione all'interno del container. Consente di visualizzare i log in tempo reale e può essere interrotto premendo Ctrl+C. Questo è particolarmente utile quando si eseguono operazioni come il controllo dei log di un'applicazione in esecuzione o il monitoraggio dei messaggi di errore durante lo sviluppo o il debug.
+
+## DA RIVEDERE
+Service Discovery
+kubectl create -f 4.1-namespace.yaml
+kubectl create -f 4.2-data_tier.yaml -n service-discovery
+kubectl get pod -n service-discovery
+kubectl describe service -n service-discovery data-tier
+kubectl create -f 4.3-app_tier.yaml -n service-discovery
+kubectl create -f 4.4-support_tier.yaml -n service-discovery
+kubectl get pods -n service-discovery
+kubectl logs -n service-discovery support-tier poller -f
+ 
+
+Deployments
+kubectl create -f 5.1-namespace.yaml
+kubectl create -n deployments -f 5.2-data_tier.yaml -f 5.3-app_tier.yaml -f 5.4-support_tier.yaml
+kubectl get -n deployments deployments
+kubectl -n deployments get pods
+kubectl scale -n deployments deployment support-tier --replicas=5
+kubectl -n deployments get pods
+kubectl delete -n deployments pods support-tier-... support-tier-... --wait=false (You can use tab completion to display the possible values to replace ... with)
+watch -n 1 kubectl -n deployments get pods
+kubectl scale -n deployments deployment app-tier --replicas=5
+kubectl -n deployments get pods
+kubectl describe -n deployments service app-tier
+ 
+
+Autoscaling
+kubectl apply -f metrics-server/ # apply recent version of metrics server
+watch kubectl top pods -n deployments
+kubectl create -f 6.1-app_tier_cpu_request.yaml -n deployments
+kubectl apply -f 6.1-app_tier_cpu_request.yaml -n deployments
+kubectl get -n deployments deployments app-tier
+kubectl create -f 6.2-autoscale.yaml -n deployments
+watch -n 1 kubectl get -n deployments deployments app-tier # This can take up to 10 minutes to fully take effect mainly due to the autoscaler's 5 minute default initialization period. You may want to skip waiting. The image below shows the output of kubectl describe -n deployments hpa after waiting long enough
+alt
+kubectl api-resources
+kubectl describe -n deployments hpa
+kubectl get -n deployments hpa
+kubectl edit -n deployments hpa
+watch -n 1 kubectl get -n deployments deployments app-tier
+ 
+
+Rolling Updates and Rollbacks
+kubectl delete -n deployments hpa app-tier
+kubectl edit -n deployments deployment app-tier
+watch -n 1 kubectl get -n deployments deployments app-tier 
+kubectl edit -n deployments deployment app-tier
+kubectl rollout -n deployments status deployment app-tier
+tmux
+kubectl edit -n deployments deployments app-tier (left terminal)
+kubectl rollout -n deployments status deployment app-tier (right terminal)
+kubectl rollout -n deployments pause deployment app-tier (left terminal)
+kubectl get deployments -n deployments app-tier (left terminal)
+kubectl rollout -n deployments resume deployment app-tier (left terminal)
+kubectl rollout -n deployments undo deployment app-tier
+kubectl scale -n deployments deployment app-tier --replicas=1
+ 
+
+Probes
+kubectl create -f 7.1-namespace.yaml
+kubectl create -f 7.2-data_tier.yaml -n probes
+kubectl get deployments -n probes -w
+kubectl create -f 7.3-app_tier.yaml -n probes
+kubectl get -n probes deployments app-tier -w
+kubectl get -n probes pods
+kubectl logs -n probes app-tier-... | cut -d' ' -f5,8-11 (You can use tab completion to display the possible values to replace ... with)
+ 
+
+Init Containers
+kubectl apply -f 8.1-app_tier.yaml -n probes
+kubectl describe pod -n probes app-tier... (You can use tab completion to display the possible values to replace ... with)
+kubectl logs -n probes app-tier-... await-redis (You can use tab completion to display the possible values to replace ... with)
+ 
+
+Volumes
+kubectl -n deployments logs support-tier-... poller --tail 1 (You can use tab completion to display the possible values to replace ... with)
+kubectl exec -n deployments data-tier-... -it -- /bin/bash (You can use tab completion to display the possible values to replace ... with)
+kill 1
+kubectl -n deployments get pods
+kubectl -n deployments logs support-tier-... poller --tail 1 (You can use tab completion to display the possible values to replace ... with)
+Note: It takes around a couple of minutes for the effects of the restart to settle. The poller will stop updating and report the last value before restarting until it can reach the new data tier value. Try again after a minute if you don't see a relatively small value)
+kubectl create -f 9.1-namespace.yaml
+aws ec2 describe-volumes --region=us-west-2 --filters="Name=tag:Type,Values=PV" --query="Volumes[0].VolumeId" --output=text
+vol_id=$(aws ec2 describe-volumes --region=us-west-2 --filters="Name=tag:Type,Values=PV" --query="Volumes[0].VolumeId" --output=text)
+sed -i "s/INSERT_VOLUME_ID/$vol_id/" 9.2-pv_data_tier.yaml
+kubectl create -n volumes -f 9.2-pv_data_tier.yaml -f 9.3-app_tier.yaml -f 9.4-support_tier.yaml
+kubectl describe -n volumes pvc
+kubectl describe -n volumes pod data-tier-... (You can use tab completion to display the possible values to replace ... with)
+kubectl logs -n volumes support-tier-... poller --tail 1 (You can use tab completion to display the possible values to replace ... with)
+Note: It takes a few minutes for all of the readiness checks to pass and for the counter to start incrementing. If you don't see a counter value output then try again after a minute or two.
+kubectl delete -n volumes deployments data-tier
+kubectl get -n volumes pods
+kubectl create -n volumes -f 9.2-pv_data_tier.yaml
+kubectl logs -n volumes support-tier-... poller --tail 1 (You can use tab completion to display the possible values to replace ... with)
+ 
+
+ConfigMaps and Secrets
+kubectl create -f 10.1-namespace.yaml
+kubectl create -n config -f 10.2-data_tier_config.yaml -f 10.3-data_tier.yaml
+kubectl exec -n config data-tier-... -it -- /bin/bash (You can use tab completion to display the possible values to replace ... with)
+cat /etc/redis/redis.conf
+redis-cli CONFIG GET tcp-keepalive
+exit
+kubectl edit -n config configmaps redis-config
+kubectl exec -n config data-tier-... -- redis-cli CONFIG GET tcp-keepalive (You can use tab completion to display the possible values to replace ... with)
+kubectl rollout -n config restart deployment data-tier
+kubectl exec -n config data-tier-... -- redis-cli CONFIG GET tcp-keepalive (You can use tab completion to display the possible values to replace ... with)
+kubectl create -f 10.4-app_tier_secret.yaml -n config
+kubectl describe -n config secret app-tier-secret
+kubectl edit -n config secrets app-tier-secret
+kubectl create -f 10.5-app_tier.yaml -n config
+kubectl exec -n config app-tier-... -- env (You can use tab completion to display the possible values to replace ... with)
 
 
