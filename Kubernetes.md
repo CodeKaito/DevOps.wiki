@@ -130,6 +130,7 @@ In Kubernetes, lo storage si riferisce alla gestione persistente dei dati all'in
 
 
 # Kubernetes commands
+
 ## kubectl get pods
 Il comando kubectl get pods viene utilizzato per ottenere informazioni sui pod in esecuzione all'interno di un cluster Kubernetes. Esso recupera una lista di tutti i pod presenti nel cluster o in uno specifico namespace e ne visualizza lo stato corrente.
 
@@ -137,13 +138,72 @@ L'output del comando kubectl get pods include diverse informazioni sulle risorse
 
 Questo comando è utile per monitorare lo stato dei pod, verificare che siano in esecuzione correttamente e ottenere informazioni chiave come gli indirizzi IP dei pod, le etichette assegnate e altro ancora. Può essere combinato con altri comandi e filtri per ottenere informazioni più dettagliate o per eseguire azioni specifiche sui pod, come l'eliminazione o la modifica della configurazione.
 
-NAME                     READY   STATUS    RESTARTS   AGE
-my-pod-1                 1/1     Running   0          10m
-my-pod-2                 1/1     Running   0          5m
-my-pod-3                 1/1     Running   0          2m
+![image](https://github.com/CodeKaito/DevOps/assets/57111980/69be405e-7f9e-4f57-97f1-d381cd7d6f4d)
+
 
 L'output mostra tre pod denominati "my-pod-1", "my-pod-2" e "my-pod-3", tutti in stato "Running" e pronti all'uso.
 
 ## kubectl create -f 1.1-basic_pod.yaml
+Il comando `kubectl create -f 1.1-basic_pod.yaml` viene utilizzato per creare un oggetto pod nel cluster Kubernetes utilizzando un file di configurazione YAML. 
+
+Nel comando, `kubectl create` indica l'azione di creazione di un'entità nel cluster Kubernetes, mentre l'opzione `-f` specifica che il file di configurazione segue il comando. "1.1-basic_pod.yaml" è il nome del file YAML che contiene la definizione del pod da creare.
+
+Il file YAML contiene la specifica del pod, che include dettagli come il nome del pod, il contenitore o i contenitori all'interno del pod, le immagini del container, le porte esposte, le variabili di ambiente e altre configurazioni pertinenti.
+
+Quando si esegue il comando `kubectl create -f 1.1-basic_pod.yaml`, Kubernetes legge il file YAML, interpreta la definizione del pod e crea un'istanza del pod nel cluster. Il pod verrà quindi schedulato su un nodo disponibile e inizierà l'esecuzione dei contenitori definiti all'interno di esso.
+
+Assicurati di essere nella directory corretta in cui si trova il file YAML prima di eseguire il comando, o specifica il percorso completo del file se si trova in una posizione diversa.
+
+## kubectl describe pod mypod | more
+Il comando "kubectl describe pod mypod" viene utilizzato per visualizzare le informazioni dettagliate di un pod specifico in Kubernetes. Quando viene aggiunto il comando "| more" alla fine, viene utilizzato il pager "more" per visualizzare l'output in modo paginato.
+
+Quando si esegue il comando "kubectl describe pod mypod", verranno mostrate informazioni come lo stato del pod, i volumi montati, gli eventi correlati al pod e altre informazioni pertinenti. Tuttavia, se l'output è troppo lungo per essere visualizzato in una singola schermata, l'aggiunta di "| more" consente di visualizzare l'output in blocchi paginati. Premendo il tasto "Invio" si visualizza l'output successivo e premendo la barra spaziatrice si scorre ulteriormente.
+
+Questo può essere utile quando l'output contiene molte informazioni e si desidera visualizzarle una parte alla volta per una migliore leggibilità e comprensione.
+
+## kubectl delete pod mypod
+Il comando "kubectl delete pod mypod" viene utilizzato per eliminare un pod specifico in Kubernetes. Quando viene eseguito, il pod denominato "mypod" viene rimosso dal cluster.
+
+Kubernetes cercherà il pod nel namespace corrente e, se presente, lo eliminerà. La rimozione del pod comporta l'arresto dei container in esecuzione all'interno del pod e la liberazione delle risorse associate al pod stesso.
+
+È importante notare che l'eliminazione di un pod in Kubernetes può comportare la creazione automatica di un nuovo pod per garantire la disponibilità delle applicazioni. Questo dipende dalla configurazione del sistema e delle risorse di replica definite per il pod.
+
+Si consiglia di utilizzare il comando "kubectl delete pod" con cautela e di assicurarsi di eliminare solo i pod desiderati, in quanto l'operazione è irreversibile e può comportare la perdita di dati o interruzioni nell'esecuzione delle applicazioni.
+
+## kubectl get services
+Il comando "kubectl get services" viene utilizzato per ottenere una lista dei servizi (services) presenti nel cluster Kubernetes. I servizi in Kubernetes consentono di esporre le applicazioni in esecuzione all'interno dei pod e consentono ad altre parti del sistema di accedere alle applicazioni.
+
+Quando viene eseguito il comando "kubectl get services", vengono visualizzate le seguenti informazioni per ogni servizio:
+
+- Nome del servizio: il nome univoco del servizio.
+- Tipo di servizio: indica il tipo di servizio, ad esempio ClusterIP, NodePort o LoadBalancer.
+- Cluster IP: l'indirizzo IP interno assegnato al servizio all'interno del cluster.
+- Porte: le porte esposte dal servizio.
+- Selettore: un'etichetta che identifica i pod di destinazione associati al servizio.
+
+Questo comando è utile per ottenere una panoramica dei servizi nel cluster Kubernetes e verificare lo stato e le informazioni di connessione dei servizi esistenti.
+
+## kubectl describe service webserver
+Il comando "kubectl describe service webserver" viene utilizzato per ottenere una descrizione dettagliata del servizio chiamato "webserver" nel tuo cluster Kubernetes. Questo comando fornisce informazioni più approfondite sul servizio, inclusi i dettagli relativi all'indirizzo IP, alle porte e alle etichette associate.
+
+Quando viene eseguito il comando "kubectl describe service webserver", verranno visualizzate le seguenti informazioni:
+
+- Nome del servizio: il nome univoco del servizio.
+- Namespace: lo spazio dei nomi in cui è presente il servizio.
+- Etichette: le etichette associate al servizio.
+- Tipo di servizio: indica il tipo di servizio, come ClusterIP, NodePort o LoadBalancer.
+- Porte: le porte esposte dal servizio.
+- Endpoint: gli indirizzi IP e le porte dei pod di destinazione a cui il servizio instrada il traffico.
+- Selettore: un'etichetta che identifica i pod di destinazione associati al servizio.
+- Annotazioni: eventuali annotazioni aggiuntive associate al servizio.
+
+Questa descrizione dettagliata del servizio "webserver" fornisce informazioni importanti per comprendere il funzionamento e lo stato del servizio nel cluster Kubernetes. È utile per diagnosticare eventuali problemi o verificare la configurazione del servizio.
+
+## kubectl describe nodes | grep -i addresses -A 1
+Il comando "kubectl describe nodes" viene utilizzato per ottenere informazioni dettagliate sui nodi del cluster Kubernetes. Questo comando restituisce una descrizione completa di tutti i nodi presenti nel cluster, inclusi dettagli come indirizzo IP, capacità di risorse, stato del nodo e altro ancora.
+
+Il comando "grep -i addresses -A 1" viene utilizzato per filtrare i risultati della descrizione dei nodi e mostrare solo le informazioni relative agli indirizzi IP dei nodi. La parte "-i" specifica di ignorare la distinzione tra maiuscole e minuscole, mentre "addresses" indica la parola chiave da cercare nella descrizione. La parte "-A 1" indica di includere una riga aggiuntiva dopo ogni corrispondenza trovata.
+
+In sostanza, il comando "kubectl describe nodes | grep -i addresses -A 1" filtra la descrizione dei nodi e visualizza le righe contenenti la parola "addresses", insieme a una riga aggiuntiva successiva, che potrebbe includere gli indirizzi IP dei nodi nel cluster Kubernetes.
 
 
