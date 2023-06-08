@@ -88,13 +88,41 @@ Kubernetes permette di distribuire le applicazioni all'interno di un cluster. Ut
 
 - Visibility and monitoring: Kubernetes offre strumenti e integrazioni per monitorare e visualizzare lo stato delle applicazioni e delle risorse all'interno del cluster. È possibile utilizzare strumenti come Kubernetes Dashboard, Prometheus, Grafana e molti altri per monitorare le metriche delle risorse, le prestazioni delle applicazioni e raccogliere informazioni dettagliate sullo stato del cluster. Questo permette di ottenere una visione completa e dettagliata delle applicazioni in esecuzione e delle risorse utilizzate nel cluster.
 
+## Kubernetes Service
+Il ClusterIP Service è uno dei tipi di servizio disponibili in Kubernetes per esporre un'applicazione all'interno di un cluster.
+il servizio ClusterIP di Kubernetes fornisce un'interfaccia stabile e interna per accedere ai pod all'interno di un cluster, consentendo la comunicazione tra le diverse parti dell'applicazione all'interno del cluster stesso.
 
+Quando si crea un servizio di tipo ClusterIP, Kubernetes assegna un indirizzo IP virtuale (detto ClusterIP) al servizio. Questo indirizzo IP è interno al cluster e viene utilizzato per consentire la comunicazione tra i pod all'interno del cluster e il servizio stesso. Il servizio ClusterIP è accessibile solo all'interno del cluster e non è raggiungibile dall'esterno.
 
+Il ClusterIP Service consente di raggruppare i pod dietro al servizio e assegnare loro un nome di servizio. I client all'interno del cluster possono quindi accedere al servizio utilizzando il nome di servizio, invece di dover conoscere gli indirizzi IP specifici dei pod. Kubernetes si occupa automaticamente di instradare le richieste dei client verso i pod corrispondenti dietro al servizio.
 
+Il ClusterIP Service offre una forma di bilanciamento del carico di base, distribuendo le richieste tra i pod in base all'algoritmo di bilanciamento del carico predefinito. Inoltre, il servizio ClusterIP può essere utilizzato come destinazione per altri servizi o ingressi, consentendo di esporre le applicazioni attraverso un servizio più stabile e affidabile.
 
+### ClusterIP, LoadBalancer, NodePort e Ingress in Kubernetes:
 
+1. ClusterIP: Il servizio ClusterIP fornisce una modalità di accesso interno ai pod all'interno del cluster. Esso assegna un indirizzo IP virtuale (ClusterIP) al servizio, che può essere utilizzato per comunicare con i pod all'interno del cluster. Il servizio ClusterIP non è accessibile dall'esterno del cluster.
 
+2. LoadBalancer: Il servizio LoadBalancer è un'estensione del servizio ClusterIP e viene utilizzato per esporre un'applicazione su un bilanciatore di carico esterno. Quando si crea un servizio LoadBalancer, Kubernetes si integra con il bilanciatore di carico del cloud provider (ad esempio AWS ELB, GCP LoadBalancer) per assegnare un indirizzo IP esterno al servizio. In questo modo, il servizio è accessibile dall'esterno del cluster e il traffico viene bilanciato tra i pod dietro il servizio.
 
+3. NodePort: Il servizio NodePort espone il servizio su un numero di porta statico su ciascun nodo del cluster. Kubernetes assegna un porto casuale nell'intervallo di 30000-32767 a ciascun nodo, e tutti i nodi reindirizzano il traffico al servizio. Quindi, il servizio è accessibile dall'esterno del cluster utilizzando l'indirizzo IP di uno qualsiasi dei nodi del cluster e la porta assegnata.
+Permette di arrivare dentro kubernetes, dall'esterno, va dalla porta 30000.
+
+4. Ingress: L'Ingress è un oggetto Kubernetes che consente di esporre i servizi HTTP e HTTPS su un nome di dominio specifico. L'Ingress funziona come un livello di ingresso al cluster e può gestire il routing del traffico HTTP/HTTPS verso i servizi corrispondenti all'interno del cluster, basandosi su regole di routing definite. Per utilizzare l'Ingress, è necessario un controller Ingress che implementi l'Ingress Controller nel cluster (ad esempio Nginx Ingress Controller). L'Ingress è spesso utilizzato per abilitare funzionalità avanzate come il routing basato su URL, l'autenticazione, l'equilibrio del carico, etc.
+
+In sintesi, il ClusterIP è un servizio interno all'interno del cluster, il LoadBalancer espone il servizio su un bilanciatore di carico esterno, il NodePort espone il servizio su una porta su ogni nodo del cluster, mentre l'Ingress gestisce il routing del traffico HTTP/HTTPS su nomi di dominio specifici all'interno del cluster.
+
+## Managing Storage in Kubernetes
+In Kubernetes, lo storage si riferisce alla gestione persistente dei dati all'interno dei cluster. Kubernetes offre diverse opzioni per la memorizzazione dei dati, consentendo alle applicazioni di archiviare e recuperare informazioni in modo affidabile.
+
+1. Persistent Volumes (PV): I Persistent Volumes sono risorse di storage astratte che possono essere utilizzate dai pod. Rappresentano uno storage persistente indipendente dal ciclo di vita dei pod. I PV possono essere pre-provisionati dal cluster o dinamicamente richiesti dai pod.
+
+2. Persistent Volume Claims (PVC): I Persistent Volume Claims sono richieste di storage fatte dai pod. I PVC vengono utilizzati per richiedere una certa quantità di storage con determinate caratteristiche, come ad esempio il tipo di storage o la dimensione. I PVC vengono associati ai PV corrispondenti per fornire lo storage richiesto ai pod.
+
+3. Storage Classes: Le Storage Classes sono un meccanismo per definire le proprietà e le caratteristiche dei PV dinamici. Una Storage Class definisce il tipo di storage, ad esempio se è basato su disco o su cloud, le politiche di provisioning, le performance, la ridondanza, ecc. Le Storage Classes consentono la creazione automatica di PV dinamici in base alle richieste dei PVC.
+
+4. StatefulSets: I StatefulSets sono una risorsa in Kubernetes che consente di gestire l'esecuzione di applicazioni stateful, come ad esempio i database. I StatefulSets forniscono un'identità stabile per ogni pod, consentendo di avere uno storage persistente associato a ciascun pod in modo coerente.
+
+5. Volumes: Kubernetes offre diversi tipi di volumi, come emptyDir, hostPath, ConfigMap, Secret, NFS, etc., che possono essere montati all'interno dei pod per consentire la memorizzazione dei dati. Ogni tipo di volume ha le proprie caratteristiche e modalità di utilizzo.
 
 
 
