@@ -98,7 +98,7 @@ Il ClusterIP Service consente di raggruppare i pod dietro al servizio e assegnar
 
 Il ClusterIP Service offre una forma di bilanciamento del carico di base, distribuendo le richieste tra i pod in base all'algoritmo di bilanciamento del carico predefinito. Inoltre, il servizio ClusterIP può essere utilizzato come destinazione per altri servizi o ingressi, consentendo di esporre le applicazioni attraverso un servizio più stabile e affidabile.
 
-### ClusterIP, LoadBalancer, NodePort e Ingress in Kubernetes:
+### ClusterIP, LoadBalancer, NodePort e Ingress in Kubernetes
 
 1. ClusterIP: Il servizio ClusterIP fornisce una modalità di accesso interno ai pod all'interno del cluster. Esso assegna un indirizzo IP virtuale (ClusterIP) al servizio, che può essere utilizzato per comunicare con i pod all'interno del cluster. Il servizio ClusterIP non è accessibile dall'esterno del cluster.
 
