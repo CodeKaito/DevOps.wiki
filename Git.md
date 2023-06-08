@@ -117,3 +117,60 @@ Puoi utilizzare alcune opzioni con il comando "git commit" per personalizzare il
 Dopo aver eseguito il commit, le modifiche vengono salvate nello storico del repository Git e possono essere recuperate o confrontate con versioni precedenti in seguito.
 
 ## git push origin main
+Il comando `git push origin main` viene utilizzato per inviare (`push`) i tuoi commit locali al repository remoto su GitHub. Ecco una spiegazione dei componenti del comando:
+
+- `git push`: Questo comando consente di inviare i commit locali al repository remoto.
+- `origin`: Questo è il nome del repository remoto predefinito che è stato configurato quando hai clonato il repository. Di solito, `origin` è il nome predefinito per il repository remoto principale.
+- `main`: Questo è il nome del branch (ramo) locale che vuoi inviare al repository remoto. Può variare a seconda della configurazione del tuo repository, ma di solito è chiamato `main` o `master`.
+
+Quando esegui il comando `git push origin main`, Git verifica se ci sono commit nel branch locale `main` che non sono ancora presenti nel repository remoto `origin`. In tal caso, i commit vengono inviati al repository remoto e il branch `main` viene aggiornato con gli ultimi commit.
+
+Tieni presente che potrebbe essere necessario autenticarti con le tue credenziali GitHub (nome utente e password o token di accesso personale) durante l'esecuzione del comando `git push` se l'autenticazione è richiesta.
+
+## git config --global credential.helper 'cache --timeout=3600
+Il comando "git config --global credential.helper 'cache --timeout=3600'" viene utilizzato per configurare la cache delle credenziali di Git. Questa configurazione consente di memorizzare temporaneamente le credenziali di autenticazione per un determinato periodo di tempo, in modo da non doverle reinserire ogni volta che si esegue un'operazione che richiede l'autenticazione.
+
+Ecco come utilizzare il comando:
+
+1. Apri il tuo terminale o prompt dei comandi.
+
+2. Digita il comando "git config --global credential.helper 'cache --timeout=3600'" e premi Invio.
+
+   Questo imposta la cache delle credenziali di Git per memorizzare le credenziali per 3600 secondi (1 ora). Puoi modificare il valore di timeout secondo le tue preferenze.
+
+3. Ora Git utilizzerà la cache delle credenziali per memorizzare le credenziali di autenticazione per un determinato periodo di tempo. Durante questo periodo, non ti verrà richiesto di reinserire le credenziali quando esegui operazioni come il push, il pull o il clone di un repository.
+
+È importante tenere presente che la cache delle credenziali può essere un potenziale rischio per la sicurezza se altre persone possono accedere al tuo sistema. Assicurati di utilizzare questa opzione solo su sistemi sicuri e non condivisi.
+
+Inoltre, se desideri rimuovere la cache delle credenziali in qualsiasi momento, puoi utilizzare il comando "git config --global --unset credential.helper" per eliminare la configurazione.
+
+## Github Token
+Per evitare che Git richieda le credenziali ogni volta che esegui il comando "git push" su un repository remoto su GitHub, puoi configurare l'autenticazione tramite token di accesso personale. Ecco i passaggi da seguire:
+
+1. Vai su GitHub e accedi al tuo account.
+
+2. Nell'angolo in alto a destra del sito web di GitHub, fai clic sulla tua immagine del profilo e seleziona "Settings" (Impostazioni) dal menu a discesa.
+
+3. Nella pagina delle impostazioni, seleziona "Developer settings" (Impostazioni sviluppatore) nel menu di sinistra.
+
+4. Nella pagina delle impostazioni sviluppatore, fai clic su "Personal access tokens" (Token di accesso personale).
+
+5. Fai clic su "Generate new token" (Genera nuovo token).
+
+6. Inserisci un nome per il tuo token e seleziona le autorizzazioni appropriate per il repository (ad esempio, "repo" per accesso completo al repository).
+
+7. Scorri verso il basso e fai clic su "Generate token" (Genera token).
+
+8. Copia il token generato. Assicurati di salvarlo in un luogo sicuro, poiché non sarà più visibile dopo che avrai lasciato la pagina.
+
+9. Torna al tuo terminale e digita il seguente comando per configurare il tuo token di accesso personale come metodo di autenticazione:
+
+```shell
+git config --global credential.helper 'cache --timeout=3600'
+```
+
+Questo comando imposta la cache delle credenziali per memorizzare le credenziali per 3600 secondi (1 ora).
+
+10. Esegui nuovamente il comando "git push origin main" per pushare le modifiche. Questa volta non dovrebbe chiederti le credenziali, ma utilizzerà il token di accesso personale come metodo di autenticazione.
+
+Ora hai configurato Git per utilizzare il token di accesso personale come autenticazione per i repository su GitHub. In questo modo eviterai di dover inserire le credenziali ogni volta che esegui il push delle modifiche.
