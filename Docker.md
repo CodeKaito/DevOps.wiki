@@ -336,13 +336,13 @@ La CI/CD pipeline è un processo automatizzato che coinvolge lo sviluppo, il tes
 
 Docker offre una serie di funzionalità che facilitano l'integrazione di una pipeline CI/CD:
 
-Containerizzazione: Docker permette di creare container che contengono l'applicazione e tutte le sue dipendenze. Questo semplifica l'isolamento e la gestione dell'ambiente di esecuzione dell'applicazione durante le fasi di sviluppo, test e produzione.
+- Containerizzazione: Docker permette di creare container che contengono l'applicazione e tutte le sue dipendenze. Questo semplifica l'isolamento e la gestione dell'ambiente di esecuzione dell'applicazione durante le fasi di sviluppo, test e produzione.
 
-Immagini Docker: Docker consente di creare immagini di container che contengono l'applicazione e le sue configurazioni. Queste immagini possono essere versionate, archiviate e condivise tra i membri del team. L'uso di immagini Docker facilita la riproducibilità dell'ambiente di esecuzione e semplifica la distribuzione dell'applicazione.
+- Immagini Docker: Docker consente di creare immagini di container che contengono l'applicazione e le sue configurazioni. Queste immagini possono essere versionate, archiviate e condivise tra i membri del team. L'uso di immagini Docker facilita la riproducibilità dell'ambiente di esecuzione e semplifica la distribuzione dell'applicazione.
 
-Strumenti di orchestrazione: Docker fornisce strumenti come Docker Compose e Docker Swarm, che consentono di definire, gestire e orchestrare i container in ambienti distribuiti. Questi strumenti possono essere utilizzati per automatizzare le attività di distribuzione, scaling e monitoraggio dei container durante il processo di CI/CD.
+- Strumenti di orchestrazione: Docker fornisce strumenti come Docker Compose e Docker Swarm, che consentono di definire, gestire e orchestrare i container in ambienti distribuiti. Questi strumenti possono essere utilizzati per automatizzare le attività di distribuzione, scaling e monitoraggio dei container durante il processo di CI/CD.
 
-Integrazione con strumenti CI/CD: Docker può essere facilmente integrato con strumenti di CI/CD popolari come Jenkins, GitLab CI/CD, CircleCI, Travis CI e molti altri. Queste integrazioni consentono di automatizzare il processo di build, test e distribuzione delle applicazioni containerizzate utilizzando le pipeline CI/CD esistenti.
+- Integrazione con strumenti CI/CD: Docker può essere facilmente integrato con strumenti di CI/CD popolari come Jenkins, GitLab CI/CD, CircleCI, Travis CI e molti altri. Queste integrazioni consentono di automatizzare il processo di build, test e distribuzione delle applicazioni containerizzate utilizzando le pipeline CI/CD esistenti.
 
 ## Statements di Docker file
 Ecco una spiegazione dei comandi di Dockerfile menzionati:
