@@ -259,17 +259,82 @@ Il comando "kubectl logs -n microservice poller -f" viene utilizzato per visuali
 
 Questo comando è utile per monitorare in tempo reale le attività o per il debug di un'applicazione all'interno del container. Consente di visualizzare i log in tempo reale e può essere interrotto premendo Ctrl+C. Questo è particolarmente utile quando si eseguono operazioni come il controllo dei log di un'applicazione in esecuzione o il monitoraggio dei messaggi di errore durante lo sviluppo o il debug.
 
-## DA RIVEDERE
-Service Discovery
-kubectl create -f 4.1-namespace.yaml
-kubectl create -f 4.2-data_tier.yaml -n service-discovery
-kubectl get pod -n service-discovery
-kubectl describe service -n service-discovery data-tier
-kubectl create -f 4.3-app_tier.yaml -n service-discovery
-kubectl create -f 4.4-support_tier.yaml -n service-discovery
-kubectl get pods -n service-discovery
-kubectl logs -n service-discovery support-tier poller -f
- 
+## kubectl create -f 4.1-namespace.yaml
+Il comando "kubectl create -f 4.1-namespace.yaml" viene utilizzato per creare un nuovo namespace (spazio dei nomi) all'interno di un cluster Kubernetes utilizzando un file di configurazione YAML denominato "4.1-namespace.yaml".
+
+Nel contesto di Kubernetes, un namespace è un'astrazione logica che suddivide un cluster in unità più piccole. Consente di isolare e organizzare le risorse, come i pod, i servizi e le configurazioni, all'interno di un cluster. I namespace possono essere utilizzati per separare ambienti, applicazioni o team all'interno di un unico cluster Kubernetes.
+
+Il comando "kubectl create" viene utilizzato per creare risorse all'interno di un cluster Kubernetes. L'opzione "-f" indica che si sta passando un file di configurazione YAML che definisce la risorsa da creare.
+
+Nel caso specifico, il comando "kubectl create -f 4.1-namespace.yaml" indica a Kubernetes di leggere il file "4.1-namespace.yaml" e creare il namespace specificato nel file. Il contenuto del file YAML definirà i dettagli del namespace, come il nome e le eventuali proprietà aggiuntive.
+
+Assicurati di avere il file "4.1-namespace.yaml" presente nella directory corrente prima di eseguire il comando, altrimenti si verificherà un errore.
+
+## kubectl create -f 4.2-data_tier.yaml -n service-discovery
+Il comando "kubectl create -f 4.2-data_tier.yaml -n service-discovery" viene utilizzato per creare delle risorse all'interno di un cluster Kubernetes utilizzando un file di configurazione YAML chiamato "4.2-data_tier.yaml" nel namespace "service-discovery".
+
+In dettaglio, ecco cosa significa ciascuna parte del comando:
+
+- "kubectl create": questo comando viene utilizzato per creare risorse all'interno di un cluster Kubernetes.
+- "-f 4.2-data_tier.yaml": l'opzione "-f" indica che si sta passando un file di configurazione YAML che definisce le risorse da creare. Nel caso specifico, il file "4.2-data_tier.yaml" contiene la definizione delle risorse che si desidera creare.
+- "-n service-discovery": l'opzione "-n" specifica il namespace in cui creare le risorse. Nel caso specifico, le risorse definite nel file YAML saranno create nel namespace "service-discovery".
+
+Assicurati di avere il file "4.2-data_tier.yaml" presente nella directory corrente prima di eseguire il comando. Inoltre, verifica che il namespace "service-discovery" esista all'interno del cluster Kubernetes in cui si sta lavorando, altrimenti si verificherà un errore.
+
+## kubectl get pod -n service-discovery
+
+Il comando "kubectl get pod -n service-discovery" viene utilizzato per ottenere l'elenco dei pod all'interno del namespace "service-discovery" in un cluster Kubernetes.
+
+Ecco cosa significa ciascuna parte del comando:
+
+"kubectl get pod": questo comando viene utilizzato per ottenere informazioni sui pod all'interno del cluster Kubernetes.
+"-n service-discovery": l'opzione "-n" specifica il namespace da cui ottenere i pod. Nel caso specifico, stiamo richiedendo i pod presenti nel namespace "service-discovery".
+Esegui questo comando per visualizzare l'elenco dei pod nel namespace "service-discovery" e ottenere informazioni come il nome del pod, lo stato attuale e altre informazioni pertinenti. Assicurati che il namespace "service-discovery" esista nel tuo cluster Kubernetes altrimenti otterrai un errore.
+
+## kubectl describe service -n service-discovery data-tier
+Il comando "kubectl describe service -n service-discovery data-tier" viene utilizzato per ottenere una descrizione dettagliata di un servizio all'interno del namespace "service-discovery" in un cluster Kubernetes.
+
+Ecco cosa significa ciascuna parte del comando:
+
+- "kubectl describe service": questo comando viene utilizzato per ottenere informazioni dettagliate su un servizio nel cluster Kubernetes.
+- "-n service-discovery": l'opzione "-n" specifica il namespace in cui si trova il servizio. Nel caso specifico, stiamo ottenendo informazioni sul servizio "data-tier" all'interno del namespace "service-discovery".
+
+Esegui questo comando per ottenere una descrizione dettagliata del servizio "data-tier" nel namespace "service-discovery". Riceverai informazioni come il nome del servizio, l'indirizzo IP, le porte associate e altre informazioni pertinenti. Assicurati che il namespace "service-discovery" esista nel tuo cluster Kubernetes e che il servizio "data-tier" sia stato creato altrimenti otterrai un errore.
+
+## kubectl create -f 4.3-app_tier.yaml -n service-discovery
+Il comando "kubectl create -f 4.3-app_tier.yaml -n service-discovery" viene utilizzato per creare risorse di Kubernetes nel cluster utilizzando il contenuto di un file YAML chiamato "4.3-app_tier.yaml" nel namespace "service-discovery".
+
+Ecco cosa significa ciascuna parte del comando:
+
+- "kubectl create": questo comando viene utilizzato per creare risorse di Kubernetes nel cluster.
+- "-f 4.3-app_tier.yaml": l'opzione "-f" indica che il comando deve leggere il contenuto di un file YAML per creare le risorse. Nel caso specifico, il file YAML chiamato "4.3-app_tier.yaml" viene utilizzato come input.
+- "-n service-discovery": l'opzione "-n" specifica il namespace in cui verranno create le risorse. Nel caso specifico, le risorse verranno create nel namespace "service-discovery".
+
+Esegui questo comando per creare le risorse definite nel file YAML "4.3-app_tier.yaml" nel namespace "service-discovery". Assicurati che il file YAML contenga le definizioni corrette delle risorse (ad esempio, deployment, service, etc.) e che il namespace "service-discovery" esista nel tuo cluster Kubernetes.
+
+## kubectl create -f 4.4-support_tier.yaml -n service-discovery
+Il comando "kubectl create -f 4.4-support_tier.yaml -n service-discovery" viene utilizzato per creare risorse di Kubernetes nel cluster utilizzando il contenuto di un file YAML chiamato "4.4-support_tier.yaml" nel namespace "service-discovery".
+
+Ecco cosa significa ciascuna parte del comando:
+
+- "kubectl create": questo comando viene utilizzato per creare risorse di Kubernetes nel cluster.
+- "-f 4.4-support_tier.yaml": l'opzione "-f" indica che il comando deve leggere il contenuto di un file YAML per creare le risorse. Nel caso specifico, il file YAML chiamato "4.4-support_tier.yaml" viene utilizzato come input.
+- "-n service-discovery": l'opzione "-n" specifica il namespace in cui verranno create le risorse. Nel caso specifico, le risorse verranno create nel namespace "service-discovery".
+
+Esegui questo comando per creare le risorse definite nel file YAML "4.4-support_tier.yaml" nel namespace "service-discovery". Assicurati che il file YAML contenga le definizioni corrette delle risorse (ad esempio, deployment, service, etc.) e che il namespace "service-discovery" esista nel tuo cluster Kubernetes.
+
+## kubectl logs -n service-discovery support-tier poller -f
+Il comando "kubectl logs -n service-discovery support-tier poller -f" viene utilizzato per visualizzare i log del contenitore denominato "poller" nel pod del support-tier nel namespace "service-discovery" all'interno del tuo cluster Kubernetes. L'opzione "-f" consente di seguire continuamente i log in tempo reale.
+
+Ecco cosa significa ciascuna parte del comando:
+
+- "kubectl logs": questo comando viene utilizzato per visualizzare i log di un pod.
+- "-n service-discovery": l'opzione "-n" specifica il namespace in cui si trova il pod.
+- "support-tier": specifica il nome del pod in cui si desidera visualizzare i log.
+- "poller": specifica il nome del contenitore all'interno del pod di cui si desidera visualizzare i log.
+- "-f": l'opzione "-f" consente di seguire continuamente i log in tempo reale.
+
+Esegui questo comando per visualizzare i log del contenitore "poller" nel pod del support-tier nel namespace "service-discovery". Verranno mostrati i log più recenti e sarai in grado di visualizzare i nuovi log che vengono generati in tempo reale.
 
 Deployments
 kubectl create -f 5.1-namespace.yaml
