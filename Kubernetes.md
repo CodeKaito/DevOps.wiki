@@ -124,6 +124,215 @@ In Kubernetes, lo storage si riferisce alla gestione persistente dei dati all'in
 
 5. Volumes: Kubernetes offre diversi tipi di volumi, come emptyDir, hostPath, ConfigMap, Secret, NFS, etc., che possono essere montati all'interno dei pod per consentire la memorizzazione dei dati. Ogni tipo di volume ha le proprie caratteristiche e modalità di utilizzo.
 
+# Kubernetes Monitoring and Observability
+## Come funziona Kubernetes?
+
+## Strumenti di monitoring e observability
+### Prometheus
+Prometheus Exporter in Kubernetes ti consente di raccogliere ed esporre le metriche dalle tue applicazioni e servizi in un formato che Prometheus può acquisire e archiviare. Ecco come funziona:
+
+1. Prometheus Exporter: un Prometheus Exporter è una piccola applicazione o componente che raccoglie metriche specifiche da un sistema o un'applicazione di destinazione e le espone in un formato comprensibile a Prometheus. L'esportatore è responsabile della raccolta delle metriche e della fornitura di un endpoint HTTP affinché Prometheus possa eseguire lo scraping.
+
+2. Integrazione con Kubernetes: per utilizzare Prometheus Exporters in Kubernetes, in genere li distribuisci come container separati o container sidecar insieme all'applicazione o ai container di servizi nello stesso pod. L'esportatore viene eseguito insieme alla tua applicazione e ne raccoglie le metriche pertinenti.
+
+3. Raccolta delle metriche: Prometheus Exporter interagisce con l'applicazione o il servizio che sta monitorando e raccoglie le metriche desiderate. Le metriche possono essere predefinite o personalizzate in base ai requisiti specifici dell'applicazione.
+
+4. Esposizione metrica: una volta che Prometheus Exporter raccoglie le metriche, le espone in un formato che Prometheus può acquisire. L'esportatore in genere espone un endpoint HTTP o una porta specifica in cui Prometheus può inviare richieste HTTP per raccogliere le metriche.
+
+5. Configurazione di Prometheus: in Prometheus, è necessario configurare un processo di scraping destinato all'endpoint HTTP di Prometheus Exporter. Questa configurazione specifica l'URL dell'endpoint, gli intervalli di scraping ed eventuali parametri aggiuntivi necessari per raccogliere le metriche dall'esportatore.
+
+6. Scraping dei parametri: Prometheus invia periodicamente richieste HTTP alle destinazioni di scraping configurate, incluso l'endpoint dell'esportatore. Recupera le metriche esposte dall'esportatore e le memorizza nel suo database di serie temporali.
+
+7. Query e visualizzazione: con le metriche archiviate in Prometheus, puoi utilizzare Prometheus Query Language (PromQL) per interrogare e analizzare i dati raccolti. Prometheus si integra anche con strumenti di visualizzazione come Grafana, che consente di creare dashboard e visualizzare le metriche.
+
+Sfruttando Prometheus Exporters in Kubernetes, puoi ottenere informazioni preziose su prestazioni, integrità e comportamento delle tue applicazioni e servizi. Ti consente di monitorare e analizzare metriche come la latenza delle richieste, i tassi di errore, l'utilizzo delle risorse e altro ancora, aiutandoti a identificare i problemi e ottimizzare la tua infrastruttura Kubernetes.
+ 
+### Grafana
+Per distribuire Grafana in Kubernetes, puoi seguire questi passaggi:
+
+1. Creare un file di deployment per Grafana: Crea un file YAML (ad esempio, `grafana-deployment.yaml`) per definire il deployment di Grafana. Ecco un esempio di configurazione di base del deployment:
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+      - name: grafana
+        image: grafana/grafana:latest
+        ports:
+        - containerPort: 3000
+```
+
+2. Applicare il deployment: Applica il file di deployment per creare il deployment di Grafana nel tuo cluster Kubernetes eseguendo il seguente comando:
+
+```shell
+kubectl apply -f grafana-deployment.yaml
+```
+
+3. Esporre Grafana con un servizio: Crea un servizio per esporre Grafana al traffico esterno. Ecco un esempio di configurazione di base del servizio:
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana-service
+spec:
+  selector:
+    app: grafana
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: LoadBalancer
+```
+
+Questo esempio crea un servizio LoadBalancer che espone Grafana sulla porta 80. Puoi adattare la configurazione del servizio in base alle tue esigenze.
+
+4. Applicare il servizio: Applica il file del servizio per creare il servizio di Grafana nel tuo cluster Kubernetes:
+
+```shell
+kubectl apply -f grafana-service.yaml
+```
+
+5. Accedere a Grafana: Dopo aver applicato il servizio, puoi accedere a Grafana utilizzando l'indirizzo IP esterno o il nome host fornito dal servizio LoadBalancer. Apri un browser web e vai a `http://<indirizzo-IP-esterno>` (sostituisci `<indirizzo-IP-esterno>` con l'effettivo indirizzo IP o nome host).
+
+6. Configurare origini dati e dashboard: Una volta accesso a Grafana, puoi configurare le origini dati (come Prometheus, InfluxDB, ecc.) e creare dashboard per visualizzare le tue metriche e i dati.
+
+Nota: Questa è una configurazione di base per avviare Grafana in Kubernetes. Potresti dover personalizzare le configurazioni del deployment e del servizio in base alle tue esigenze specifiche, ad esempio aggiungendo uno storage persistente, impostando limiti di risorse, abilitando l'autenticazione, ecc.
+
+Seguendo questi passaggi, dovresti essere in grado di distribuire Grafana nel tuo cluster Kubernetes e iniziare a utilizzarlo per il monitoraggio e la visualizzazione delle tue metriche e dei tuoi dati.
+
+# Macro Clusters categories 
+I macro cluster sono una categorizzazione dei cluster in base al loro scopo e alla loro funzione all'interno di un'organizzazione. Ecco una spiegazione delle diverse categorie:
+
+## Cluster di macro di sistema
+I cluster di macro di sistema si riferiscono ai cluster che sono principalmente responsabili dell'esecuzione e della gestione dell'infrastruttura sottostante e dei servizi a livello di sistema. Questi cluster gestiscono componenti critici come rete, archiviazione, sicurezza e altre attività relative all'infrastruttura. Forniscono la base su cui vengono costruiti altri cluster e applicazioni.
+
+## Cluster di macro applicative
+I cluster di macro applicative sono cluster incentrati sull'esecuzione e la gestione di applicazioni specifiche o gruppi di applicazioni correlate. Questi cluster sono in genere dedicati a una particolare funzione aziendale o reparto all'interno di un'organizzazione. Ospitano le applicazioni e i servizi che servono direttamente gli utenti finali o supportano processi aziendali specifici. I cluster di macro applicative possono includere più microservizi o applicazioni monolitiche a seconda dell'architettura e dei requisiti.
+
+## Cluster di macro aziendali
+I cluster di macro aziendali rappresentano cluster che si allineano con specifiche unità aziendali, divisioni o iniziative strategiche all'interno di un'organizzazione. Questi cluster sono progettati per supportare i requisiti unici di una particolare linea di business o obiettivo strategico. Possono incapsulare più cluster di macro applicative o anche più cluster di macro di sistema, a seconda della complessità e della portata delle operazioni aziendali.
+
+La categorizzazione dei cluster in macro cluster di sistema, applicazione e business aiuta le organizzazioni a gestire e organizzare la propria infrastruttura Kubernetes in modo più efficace. Consente una chiara separazione delle preoccupazioni, facilita l'allocazione delle risorse e la pianificazione della capacità e consente una migliore governance e controllo su diversi tipi di carichi di lavoro. Ogni categoria ha uno scopo specifico e ha una propria serie di requisiti e considerazioni.
+
+## Tracing e Log
+In Kubernetes, i tracing e i log sono strumenti utilizzati per monitorare e analizzare l'esecuzione delle applicazioni e dei componenti all'interno del cluster.
+
+1. Tracing: Il tracing è una tecnica utilizzata per raccogliere informazioni dettagliate sul flusso di esecuzione di una richiesta all'interno di un sistema distribuito. Ciò consente di identificare e analizzare le prestazioni e il comportamento dell'applicazione. In Kubernetes, uno strumento di tracciamento comune è OpenTelemetry, che può essere utilizzato per la generazione e la raccolta dei dati di tracciamento. I dati di tracciamento vengono inviati a un backend specializzato, come Jaeger o Zipkin, per l'analisi e la visualizzazione.
+
+2. Log: I log sono messaggi o registrazioni generate dalle applicazioni o dai componenti all'interno del cluster Kubernetes. I log possono contenere informazioni utili per il monitoraggio, il debug e l'analisi delle applicazioni. In Kubernetes, i log delle applicazioni vengono raccolti dai container e possono essere accessibili tramite il comando `kubectl logs`. I log possono essere indirizzati a una varietà di destinazioni, come file, console o servizi di gestione dei log come Elasticsearch o Splunk. I log sono importanti per la risoluzione dei problemi, l'individuazione degli errori e l'analisi delle prestazioni delle applicazioni.
+
+Sia il tracing che i log sono strumenti cruciali per comprendere il comportamento delle applicazioni all'interno di un cluster Kubernetes. Il tracciamento fornisce una visione dettagliata del flusso di esecuzione delle richieste, mentre i log offrono informazioni sullo stato, gli eventi e gli errori delle applicazioni. Utilizzando entrambi gli strumenti, è possibile monitorare, analizzare e risolvere i problemi nelle applicazioni distribuite eseguite in Kubernetes.
+
+# Kubernetes Ecosystem and Integration
+1. Helm: Helm è un package manager per Kubernetes che semplifica la distribuzione delle applicazioni. Consente di definire e gestire pacchetti chiamati "charts" contenenti tutti i componenti necessari per eseguire un'applicazione su Kubernetes. Helm facilita la distribuzione, l'aggiornamento e la gestione dei parametri delle applicazioni in modo ripetibile e scalabile.
+
+2. Prometheus: Prometheus è un sistema di monitoraggio open-source progettato per raccogliere e archiviare metriche di applicazioni e infrastrutture. È molto utilizzato nell'ecosistema di Kubernetes per raccogliere metriche di performance, utilizzo della CPU, utilizzo della memoria e altre statistiche dei componenti del cluster Kubernetes. Prometheus offre anche funzionalità di allerta per avvisare gli amministratori di sistema in caso di anomalie.
+
+3. Istio: Istio è una service mesh open-source per Kubernetes. Fornisce un controllo del traffico avanzato, gestione delle politiche di sicurezza e monitoraggio delle metriche di rete. Istio aiuta a gestire le comunicazioni tra i microservizi all'interno di un cluster Kubernetes, consentendo funzionalità come il bilanciamento del carico, il fault injection, l'ingresso sicuro e la gestione dei circuiti.
+
+4. KubeFlow: KubeFlow è un framework open-source per il machine learning (ML) su Kubernetes. Offre un insieme di strumenti e componenti che semplificano l'implementazione e la gestione dei workflow di machine learning su Kubernetes. KubeFlow integra strumenti popolari come TensorFlow, PyTorch e Jupyter per consentire lo sviluppo, la distribuzione e la scalabilità delle applicazioni di ML.
+
+5. Kustomize: Kustomize è uno strumento nativo di Kubernetes per la gestione delle configurazioni. Consente di creare e gestire varianti di configurazione in base all'ambiente o ai requisiti specifici senza dover duplicare i file di configurazione. Kustomize offre una modalità di estensione delle risorse di Kubernetes e la composizione di configurazioni personalizzate senza la necessità di scrivere script o template complessi.
+
+6. Fluentd: Fluentd è un sistema di raccolta e aggregazione dei log open-source. Viene spesso utilizzato in combinazione con Kubernetes per raccogliere e inviare i log dai container e dai nodi del cluster a destinazioni centralizzate, come Elasticsearch o Kafka. Fluentd semplifica la gestione dei log in un ambiente distribuito, consentendo di filtrare, trasformare e inviare i log in modo flessibile e scalabile.
+
+7. ArgoCD: ArgoCD è uno strumento di continuous delivery (CD) per Kubernetes. Offre una pipeline di consegna automatizzata per le applicazioni su Kubernetes, consentendo il rilascio continuo, il monitoraggio dei cambiamenti e il rollback degli aggiornamenti in modo sicuro e ripetibile. ArgoCD è in grado di gestire le applicazioni come configurazioni dichiarative e di sincronizzare automaticamente lo stato desiderato con lo stato attuale nel cluster Kubernetes.
+
+## Landscape.cncf.io
+Il sito https://landscape.cncf.io/ è un'importante risorsa fornita dalla Cloud Native Computing Foundation (CNCF) per visualizzare il panorama dell'ecosistema delle tecnologie cloud native, inclusi progetti open-source e aziende che forniscono soluzioni in questo ambito.
+[Landscape.cncf.io](https://landscape.cncf.io/?license=open-source&zoom=80)
+
+### Service Mesh
+Una service mesh (letteralmente "rete di servizi") è una infrastruttura di rete dedicata a gestire la comunicazione tra i servizi all'interno di un'architettura distribuita. Si tratta di un layer aggiuntivo di astrazione e controllo che si posiziona tra i servizi e consente di gestire in modo centralizzato le operazioni di rete, il monitoraggio, la sicurezza e la gestione del traffico.
+
+Le service mesh sono progettate per affrontare le sfide di comunicazione e coordinazione all'interno di un sistema distribuito complesso. Invece di implementare la logica di rete all'interno di ciascun servizio, la service mesh separa le responsabilità di rete in un set di proxy (spesso chiamati sidecar) che vengono inseriti accanto a ogni servizio all'interno del cluster.
+
+Le funzionalità principali di una service mesh includono:
+
+1. Routing avanzato: Una service mesh consente di definire regole di routing per il traffico tra i servizi. Questo può includere il bilanciamento del carico, la gestione del failover e il routing basato su criteri specifici.
+
+2. Sicurezza: Una service mesh fornisce funzionalità di sicurezza per la comunicazione tra i servizi. Ciò può includere l'autenticazione e l'autorizzazione dei servizi, la crittografia del traffico e la gestione dei certificati.
+
+3. Monitoraggio e telemetria: La service mesh raccoglie dati sul traffico di rete, le prestazioni dei servizi e le metriche di utilizzo. Queste informazioni possono essere utilizzate per il monitoraggio in tempo reale, la generazione di avvisi e l'analisi delle prestazioni.
+
+4. Gestione del traffico: Una service mesh consente di controllare il flusso del traffico tra i servizi. Questo può includere la suddivisione del traffico in base a percentuali o a criteri specifici, il controllo della velocità di invio delle richieste e l'implementazione di politiche di retry e timeout.
+
+5. Gestione dei fallimenti: La service mesh aiuta a gestire i fallimenti e i problemi di rete all'interno dell'architettura distribuita. Ciò può includere il failover automatico tra i servizi, il circuit breaking per evitare il propagarsi dei problemi e la gestione delle code per gestire i carichi di lavoro elevati.
+
+Le service mesh più popolari in Kubernetes includono Istio, Linkerd e Consul. Questi strumenti forniscono un'infrastruttura solida per la gestione dei servizi e semplificano l'implementazione di funzionalità di rete avanzate all'interno di un'architettura distribuita.
+
+## Kubernetes Disaster Recovery
+Kubernetes disaster recovery refers to the process and strategies put in place to recover and restore a Kubernetes cluster and its applications in the event of a catastrophic failure or disaster. This ensures business continuity and minimizes the impact of unexpected events such as hardware failures, network outages, or natural disasters.
+
+Here are key considerations and steps involved in Kubernetes disaster recovery:
+
+1. Backup and Restore: Implement a robust backup solution to regularly and securely back up critical components of the Kubernetes cluster, including configuration, manifests, and persistent data. This ensures that in the event of a disaster, you have a recent copy of the cluster state and application data to restore from.
+
+2. Disaster Recovery Plan: Develop a comprehensive disaster recovery plan that outlines the steps, processes, and roles involved in recovering from a disaster. It should include a clear set of procedures to follow and establish recovery time objectives (RTO) and recovery point objectives (RPO) to define acceptable downtime and data loss.
+
+3. High Availability: Implement high availability measures within the Kubernetes cluster to minimize the impact of individual node or component failures. This can involve deploying multiple replicas of critical components, such as control plane nodes, and utilizing features like node redundancy and workload rescheduling.
+
+4. Monitoring and Alerting: Set up monitoring and alerting systems to proactively detect and respond to issues within the cluster. This includes monitoring resource utilization, cluster health, and application performance. Alerts should be configured to notify administrators of critical events and potential disasters.
+
+5. Testing and Validation: Regularly test the disaster recovery plan and backup procedures to ensure they are effective and up to date. This involves performing simulated disaster scenarios, restoring from backups, and validating the recovered cluster and applications.
+
+6. Geographic Redundancy: Consider implementing geographic redundancy by setting up a multi-region or multi-data center Kubernetes cluster. This provides additional resilience against localized disasters and allows for failover to an alternate region in case of a catastrophic event.
+
+7. Automation and Infrastructure as Code: Utilize infrastructure as code (IaC) practices to automate the deployment and configuration of the Kubernetes cluster. This allows for easier recovery by reproducing the entire infrastructure using code, reducing the dependency on manual configuration.
+
+8. Disaster Recovery Services: Explore disaster recovery services offered by cloud providers or third-party solutions specifically designed for Kubernetes. These services can simplify the backup and recovery process, provide replication capabilities, and offer automated failover mechanisms.
+
+Remember, each organization's disaster recovery requirements may vary based on factors such as application criticality, business needs, and regulatory compliance. It's essential to evaluate and tailor the disaster recovery strategy to meet the specific needs of your Kubernetes deployment.
+
+### Golden Rules
+- Distaster Recovery and IAAS
+- Setting up a remote workspace
+- File structure
+- Storing secrets
+- Setting up a Terraform project
+- Deploying applications with Helm
+- Backup and restore process
+
+## Kubernetes HPA
+Kubernetes Horizontal Pod Autoscaler (HPA) è un componente che consente di scalare automaticamente il numero di istanze di un'applicazione in base al carico di lavoro. L'HPA è in grado di monitorare le metriche del carico di lavoro e di regolare dinamicamente il numero di repliche dei Pod per mantenere le prestazioni desiderate.
+
+Ecco come funziona l'HPA in Kubernetes:
+
+1. Monitoraggio delle metriche: L'HPA osserva le metriche del carico di lavoro, che possono includere l'utilizzo della CPU o della memoria, le richieste di risorse o le metriche personalizzate definite dall'utente. Puoi configurare l'HPA per utilizzare una o più di queste metriche per il monitoraggio.
+
+2. Impostazione dei parametri: Devi specificare i valori obiettivo delle metriche e il comportamento desiderato per le repliche dei Pod. Ad esempio, puoi impostare un utilizzo target della CPU del 50% e specificare che desideri mantenere almeno 2 repliche dei Pod in esecuzione.
+
+3. Scaling automatico: Sulla base delle metriche monitorate, l'HPA calcola il numero di repliche dei Pod necessarie per soddisfare i requisiti prestazionali desiderati. Se le metriche superano o scendono al di sotto dei valori obiettivo, l'HPA aumenta o riduce automaticamente il numero di repliche dei Pod.
+
+4. Utilizzo dell'algoritmo di scaling: L'HPA utilizza un algoritmo per determinare il numero di repliche dei Pod da scalare. Ad esempio, potrebbe utilizzare un algoritmo di controllo proporzionale (P-controller) per regolare gradualmente il numero di repliche dei Pod in base alle metriche osservate.
+
+5. Eventuale connessione a un'API esterna: Se le metriche utilizzate dall'HPA non sono disponibili direttamente all'interno del cluster Kubernetes, è possibile connettersi a un'API esterna per recuperare tali metriche. Ad esempio, è possibile utilizzare strumenti come Prometheus per raccogliere le metriche e renderle disponibili all'HPA.
+
+L'uso dell'HPA può semplificare la gestione dei carichi di lavoro in Kubernetes, consentendo di adattare automaticamente le risorse in base al traffico e alle esigenze di prestazioni. Tuttavia, è importante configurare correttamente l'HPA e definire metriche significative per garantire uno scaling adeguato e prevenire l'eccesso di risorse o le carenze.
+
+Per configurare l'HPA in Kubernetes, devi definire un'istanza di oggetto HPA nel tuo manifesto di Kubernetes e specificare le metriche, i valori obiettivo e il comportamento desiderato per le repliche dei Pod.
+
+
+
+
+
+
+
+
+
 
 
 
