@@ -41,3 +41,4 @@ In questo esempio, viene utilizzato il provider `aws` e viene definita una risor
 
 Una volta completati questi passaggi, hai creato il tuo file di configurazione Terraform. Puoi utilizzare il file con il comando `terraform init` per inizializzare il tuo ambiente di lavoro e poi utilizzare i comandi `terraform plan` e `terraform apply` per creare le risorse definite nel file di configurazione.
 
+#
