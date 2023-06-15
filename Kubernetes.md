@@ -334,7 +334,8 @@ Per configurare l'HPA in Kubernetes, devi definire un'istanza di oggetto HPA nel
 
 
 
-
+# Install Kubernetes
+https://computingforgeeks.com/deploy-kubernetes-cluster-on-ubuntu-with-kubeadm/?utm_content=cmp-true
 
 
 
