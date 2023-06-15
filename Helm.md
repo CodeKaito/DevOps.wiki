@@ -189,4 +189,5 @@ Per utilizzare Helm con Kubernetes, segui questi passaggi generali:
    helm rollback nome-release numero-versione
    ```
 
-### 
+### Pipeline di esempio
+Committo il codice -> Continuous Integration -> Pusho su Github -> Buildo l'immagine -> Mi creo il runner github/gitlab (action di Github/Gitlab) -> 
