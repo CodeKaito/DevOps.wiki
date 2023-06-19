@@ -102,3 +102,33 @@ Per riassumere quanto è stato trattato:
 - Cloud DNS gestisce i nomi di dominio.
 - Cloud CDN utilizza la memorizzazione nella cache per accelerare la distribuzione dei contenuti.
 
+# Designing a solution
+Google fornisce molti esempi di architetture in questa presentazione. Include esempi di soluzioni come un backend per giochi mobili e un sistema di acquisizione e elaborazione per Internet delle cose (IoT).
+
+Se devi solo configurare un sito web statico (ovvero uno che non ha codice lato server), incredibile ma vero, non è necessario utilizzare alcun tipo di servizio di calcolo. Puoi semplicemente caricare il tuo sito web su Cloud Storage e puntare il record DNS del tuo sito web su di esso. Non è nemmeno necessario utilizzare il servizio Cloud DNS di Google per farlo funzionare. Se il dominio del tuo sito web è già registrato presso un altro registrar di domini, puoi semplicemente aggiornare il record DNS del tuo sito web lì.
+
+Ora che conosci un paio di modi davvero semplici per creare un sito web su GCP, ma cosa succede se devi fare qualcosa di più complicato? Questo articolo sul sito di Google ha un esempio più complesso che utilizza Compute Engine. Ci sono molti servizi in questo diagramma, quindi partiamo da zero e procediamo verso l'intera architettura.
+
+Al centro della soluzione c'è Compute Engine. Perché sceglieresti questo invece di App Engine considerando che richiede più lavoro da configurare e mantenere? Beh, il motivo principale è che Compute Engine offre una flessibilità completa, mentre App Engine ha più vincoli. Ad esempio, supponiamo che tu abbia un'applicazione web che funziona su Windows. Non potresti ospitare la tua applicazione su App Engine perché supporta solo Linux. Questo non è l'unico motivo per scegliere Compute Engine. Ci sono molte configurazioni personalizzate di Linux che non funzionano nemmeno su App Engine.
+
+Per assicurarti che la tua app rimanga attiva anche se una delle zone dovesse fallire, vorrai distribuire le tue istanze su più zone. Se ti aspetti molto traffico sul tuo sito web, vorrai anche configurare il ridimensionamento automatico in modo che vengano aggiunte più istanze all'aumentare del traffico. Il modo per gestire entrambi questi requisiti è mettere un bilanciatore di carico globale di fronte alle tue istanze.
+
+Un altro aspetto per garantire che la tua app rimanga attiva è assicurarsi che possa gestire gli attacchi di negazione del servizio distribuito (DDoS). Fortunatamente, puoi semplicemente aggiungere Cloud Armor per mitigare gli attacchi DDoS.
+
+Successivamente, devi mettere i file statici del sito web da qualche parte. Ciò include cose come pagine HTML e immagini. Tutte le istanze di Compute Engine dovrebbero ottenere questi file statici dallo stesso posto, e il posto logico per metterli è Cloud Storage.
+
+Per velocizzare i tempi di risposta durante il servizio dei file statici, puoi memorizzarli nella rete di distribuzione dei contenuti di Cloud (Cloud Content Delivery Network). In questo modo, quando un utente richiede un file statico che è stato richiesto di recente da un altro utente, lo recupereranno dalla cache anziché attendere che un'istanza di Compute Engine lo recuperi da Cloud Storage.
+
+Questo si occupa del front-end web, ma ora devi configurare il back-end. Ovvero, devi configurare la parte dell'applicazione che gestisce i contenuti dinamici e archivia nuovi dati. Anche se potresti mettere il back-end sulle stesse istanze che servono il front-end, di solito è meglio ospitarlo su istanze separate, specialmente per applicazioni ad alto traffico.
+
+### Internal Load Balancer
+Anche queste istanze del server dell'applicazione dovrebbero essere distribuite su diverse zone e configurate per il ridimensionamento automatico. Tuttavia, poiché queste istanze comunicheranno con le istanze del front-end anziché con gli utenti finali, è necessario utilizzare un bilanciatore di carico interno (Internal Load Balancer).
+
+Le istanze del server dell'applicazione hanno anche bisogno di un luogo centrale per i loro dati, ma poiché gestiranno dati dinamici, Cloud Storage non è il posto giusto. Ci sono alcune opzioni a seconda del tipo di dati che devi archiviare e recuperare. Il servizio più comunemente utilizzato è probabilmente Cloud SQL perché può gestire l'elaborazione delle transazioni.
+
+Anche se probabilmente potresti utilizzare Cloud SQL per tutte le tue esigenze di database del back-end, potresti voler utilizzare un database NoSQL per gestire alcuni tipi di dati più semplici che devono essere accessibili più frequentemente. Firestore è un database NoSQL, quindi è più veloce e scalabile rispetto a Cloud SQL, ma può lavorare solo con determinati tipi di dati, come profili utente e cataloghi di prodotti.
+
+## Cloud DNS di Google
+Il servizio Cloud DNS di Google per aiutare gli utenti a trovare il tuo sito web, ma come ho menzionato in precedenza, non è un requisito. Se stai già utilizzando un servizio DNS di terze parti, puoi continuare a usarlo.
+
+
