@@ -57,6 +57,7 @@ Ora, queste opzioni sono valide se si desidera semplicemente archiviare i dati i
 
 Se per qualche motivo Cloud SQL non è abbastanza potente, Google offre qualcosa di ancora migliore: Cloud Spanner. Cloud Spanner è unico perché è un database relazionale altamente scalabile. È possibile ottenere prestazioni molto più elevate rispetto a Cloud SQL, ma ha un costo maggiore. Cloud Spanner è destinato alle aziende che hanno bisogno di un database multi-regionale estremamente potente in grado di gestire un elevato numero di operazioni di I/O.
 
+### BigQuery
 Infine, se si ha la necessità di archiviare e lavorare con "Big Data" strutturati (ovvero set di dati estremamente grandi e complessi), allora BigQuery potrebbe essere la scelta migliore. BigQuery è il servizio di data warehouse di Google. Un data warehouse archivia dati da più fonti, inclusi lago dei dati e database, e può essere utilizzato per analizzare set di dati enormi e multidimensionali. I database sono ottimizzati per le transazioni, ma i data warehouse sono ottimizzati per l'analisi. BigQuery può elaborare petabyte di dati e si integra con molti altri servizi. Ad esempio, Looker (una soluzione di business intelligence) funziona con BigQuery per consentire di esplorare i dati e condividere informazioni in tempo reale.
 
 Ovviamente, Google supporta anche database non relazionali o "NoSQL". I database NoSQL non utilizzano tabelle, colonne, righe o schemi per organizzare i dati e sono particolarmente utili per archiviare dati non strutturati. I database NoSQL supportano modelli di dati flessibili, scalano in modo orizzontale e offrono query incredibilmente veloci. Tuttavia, la ricerca, l'ordinamento e l'unione dei dati sono molto più limitati.
@@ -79,3 +80,25 @@ Ci sono tre opzioni principali qui, e includono:
   - Firestore è ottimo per le applicazioni più piccole (come web e mobile).
   - Firebase è migliore per insiemi di dati più grandi.
   - Bigtable è il migliore per eseguire carichi di lavoro analitici molto grandi.
+
+# Networking
+I servizi di rete di Google sono focalizzati sull'abilitare la connessione e la comunicazione delle risorse. Le risorse di calcolo e archiviazione possono essere accessibili o isolate a seconda delle tue esigenze. Puoi modificare il percorso del traffico quando una macchina virtuale (VM) fallisce o limitare il traffico elevato per evitare un sovraccarico del database. Inoltre, i servizi di rete includono la definizione di politiche e regole per garantire che solo le connessioni autorizzate siano consentite.
+
+## Virtual Private Cloud
+Le Virtual Private Cloud (VPC) ti consentono di organizzare e condividere le tue risorse. Le VPC sono reti logicamente isolate l'una dall'altra. Le VPC possono essere utilizzate per raggruppare o separare VM e contenitori. Puoi anche suddividere una VPC in sottoreti, definire percorsi e specificare come il traffico dovrebbe fluire tra di esse.
+
+Per impostazione predefinita, tutto il traffico in ingresso verso una VPC viene bloccato, mentre tutto il traffico in uscita è consentito. Questo protegge la tua VPC dall'accesso esterno, ma consente comunque alle tue risorse di connettersi a Internet. Creando regole del firewall, hai la possibilità di modificare questo comportamento predefinito. Puoi quindi bloccare il traffico in uscita nel caso in cui desideri impedire a una risorsa di accedere a Internet, oppure consentire l'accesso esterno a un server web pubblico. Puoi anche controllare quali VPC possono connettersi tra loro utilizzando un servizio chiamato VPC Network Peering.
+
+Ma cosa succede se vuoi connettere una VPC a una rete esterna a Google? Ad esempio, potresti desiderare di instradare il traffico tra i tuoi data center privati. Ci sono diversi modi per realizzare questo. In primo luogo, puoi creare una connessione sicura a una VPC utilizzando Cloud VPN. VPN sta per Virtual Private Network. Una VPN utilizza Internet pubblico per inviare traffico crittografato avanti e indietro. Questo funziona, ma significa che eventuali rallentamenti o interruzioni di Internet possono influire anche sulle tue connessioni interne. Pertanto, se desideri una maggiore sicurezza e affidabilità, puoi utilizzare Cloud Interconnect. Cloud Interconnect è molto più costoso di una VPN, ma fornisce una connessione diretta e dedicata a Google, con una velocità e affidabilità maggiori. Come terza opzione, puoi anche scegliere il Direct Peering coordinandoti con il tuo provider di servizi Internet locale. Il peering è gratuito, ma dipende dal tuo ISP. Non è completamente integrato con GCP e richiede una configurazione più complessa.
+
+Google offre molti altri servizi di rete. Ad esempio, i bilanciatori di carico (Load Balancer) aiutano a distribuire il traffico di rete tra gruppi di risorse, in modo che nessuna parte individuale dell'infrastruttura venga sovraccaricata. Cloud Armor collabora con i bilanciatori di carico per fornire difese integrate contro attacchi alle applicazioni e attacchi di negazione del servizio. Cloud DNS ti consente di creare e gestire milioni di record DNS, sia per domini pubblici che privati. E Cloud CDN può accelerare la distribuzione di contenuti web e delle applicazioni utilizzando cache distribuite a livello globale di Google.
+
+Per riassumere quanto è stato trattato:
+
+- Raggruppi le tue VM in VPC e crei regole del firewall per isolare o connetterle a Internet.
+- Cloud VPN, Interconnect e Peering possono essere utilizzati per connettere la tua rete aziendale a GCP.
+- I bilanciatori di carico vengono utilizzati per distribuire il traffico su risorse multiple.
+- Cloud Armor aiuta a bloccare gli attacchi provenienti da Internet.
+- Cloud DNS gestisce i nomi di dominio.
+- Cloud CDN utilizza la memorizzazione nella cache per accelerare la distribuzione dei contenuti.
+
