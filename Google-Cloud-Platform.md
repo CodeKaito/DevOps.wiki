@@ -38,6 +38,19 @@ Quindi, App Engine è per l'esecuzione di applicazioni e Cloud Run è per l'esec
 - A meno che non si desideri anche distribuire i propri container su più fornitori di cloud, allora si sceglierebbe Anthos.
 - E se si desidera semplicemente eseguire una funzione semplice ogni volta che si verifica un evento, Cloud Functions sarebbe lo strumento giusto.
 
+# Google Metadata
+In Google Cloud, il metadata è un componente importante che fornisce informazioni dettagliate sui tuoi progetti, le istanze delle macchine virtuali (VM) e altri servizi correlati. Il metadata di Google Cloud viene utilizzato per gestire e configurare vari aspetti delle risorse e delle istanze delle VM.
+
+Ci sono due tipi principali di metadata in Google Cloud:
+
+1. Metadata del progetto: Questo tipo di metadata contiene informazioni relative al tuo progetto, come ad esempio il nome del progetto, l'ID del progetto, le autorizzazioni degli utenti e le impostazioni globali del progetto. Puoi utilizzare il metadata del progetto per configurare le autorizzazioni, abilitare servizi specifici, impostare variabili globali e altro ancora.
+
+2. Metadata dell'istanza: Ogni istanza di macchina virtuale (VM) in Google Cloud ha il proprio set di metadata. Questo metadata può essere utilizzato per specificare informazioni come tag, chiavi SSH pubbliche, variabili di ambiente, script di avvio personalizzati e altre configurazioni specifiche dell'istanza. Puoi accedere e utilizzare il metadata dell'istanza da dentro l'istanza stessa per personalizzare il comportamento o la configurazione delle tue VM.
+
+Il metadata può essere recuperato utilizzando le API di Google Cloud o mediante l'accesso diretto all'URL di metadata dell'istanza da dentro l'istanza stessa. Il metadata può essere utilizzato per automatizzare e semplificare la gestione e la configurazione delle risorse di Google Cloud, consentendo di adattare il comportamento delle istanze delle VM in base alle tue esigenze specifiche.
+
+
+
 # Storage
 I servizi di archiviazione riguardano tutti la memorizzazione dei dati. Diversi tipi di dati richiedono diversi tipi di servizi. 
 >Ad esempio, i dati possono essere suddivisi in due tipi principali: strutturati e non strutturati. 
